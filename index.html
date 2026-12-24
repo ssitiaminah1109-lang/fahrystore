@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FAHRY STORE - Top Up Game Termurah & Terpercaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: linear-gradient(180deg, #f5f0ff 0%, #e8e4ff 30%, #f8f5ff 70%, #ffffff 100%);
+    color: #333; min-height: 100vh; overflow-x: hidden; position: relative;
+  }
+  body::before {
+    content: ''; position: fixed; top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(142,45,226,0.15), transparent 70%);
+    border-radius: 50%; z-index: 0; pointer-events: none;
+  }
+  body::after {
+    content: ''; position: fixed; bottom: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(74,0,224,0.12), transparent 70%);
+    border-radius: 50%; z-index: 0; pointer-events: none;
+  }
+  header {
+    background: linear-gradient(135deg, #4a00e0 0%, #8e2de2 50%, #00c9ff 100%);
+    padding: 12px 4%; display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(74,0,224,0.3);
+  }
+  .logo { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 800; letter-spacing: 1px; }
+  .logo-icon {
+    width: 38px; height: 38px; background: #fff; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+  }
+  .logo span { font-size: 1.1em; }
+  .nav-desktop { display: none; gap: 10px; }
+  .nav-desktop a {
+    color: #fff; text-decoration: none; font-weight: 500; font-size: 0.9em;
+    transition: 0.3s; padding: 8px 14px; border-radius: 20px;
+  }
+  .nav-desktop a:hover { background: rgba(255,255,255,0.2); }
+  .hamburger {
+    font-size: 1.8em; color: #fff; cursor: pointer;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; transition: 0.3s;
+  }
+  .hamburger:active { background: rgba(255,255,255,0.2); }
+  .mobile-menu {
+    position: fixed; top: 0; right: -100%; width: 85%; max-width: 320px; height: 100vh;
+    background: linear-gradient(180deg, #4a00e0, #8e2de2); padding: 80px 25px 30px;
+    transition: right 0.4s ease; z-index: 200; box-shadow: -5px 0 30px rgba(0,0,0,0.3); overflow-y: auto;
+  }
+  .mobile-menu.open { right: 0; }
+  .mobile-menu a {
+    display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
+    padding: 14px 18px; margin: 8px 0; background: rgba(255,255,255,0.1);
+    border-radius: 12px; font-weight: 500; transition: 0.3s;
+  }
+  .mobile-menu a:active { background: rgba(255,255,255,0.25); }
+  .close-menu {
+    position: absolute; top: 20px; right: 20px; font-size: 1.8em; color: #fff; cursor: pointer;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  }
+  .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 150; }
+  .menu-overlay.active { display: block; }
+  .banner-custom {
+    margin: 15px 4%; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(102,126,234,0.4); line-height: 0; font-size: 0;
+    background: #fff; position: relative; z-index: 1;
+  }
+  .banner-custom img {
+    width: 100%; height: 200px; object-fit: cover; object-position: center;
+    display: block; margin: 0; padding: 0; border: 0; vertical-align: top;
+  }
+  .search-section { margin: 20px 4%; position: relative; z-index: 1; }
+  .search-box { position: relative; }
+  .search-box input {
+    width: 100%; padding: 13px 45px 13px 18px;
+    border: 2px solid transparent; border-radius: 30px; font-size: 0.95em; background: #fff;
+    box-shadow: 0 5px 20px rgba(74,0,224,0.15); transition: 0.3s;
+  }
+  .search-box input:focus { outline: none; border-color: #8e2de2; box-shadow: 0 5px 25px rgba(142,45,226,0.3); }
+  .search-icon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 1.2em; color: #8e2de2; pointer-events: none; }
+  .features { margin: 25px 4%; display: flex; flex-direction: row; gap: 8px; position: relative; z-index: 1; }
+  .feature-card {
+    flex: 1; background: #fff; padding: 12px 8px; border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    box-shadow: 0 3px 15px rgba(142,45,226,0.1); border-top: 3px solid #8e2de2; transition: 0.3s;
+  }
+  .feature-card:active { transform: scale(0.97); box-shadow: 0 5px 20px rgba(142,45,226,0.2); }
+  .feature-icon {
+    font-size: 1.6em; width: 42px; height: 42px;
+    background: linear-gradient(135deg, #f5f0ff, #e8e4ff); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .feature-text h3 { font-size: 0.75em; color: #4a00e0; font-weight: 700; line-height: 1.2; }
+  .feature-text p { font-size: 0.62em; color: #777; line-height: 1.3; }
+  .section-title { margin: 25px 4% 15px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .section-title h2 { font-size: 1.1em; color: #333; position: relative; padding-left: 12px; }
+  .section-title h2::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 4px; height: 20px; background: linear-gradient(180deg, #4a00e0, #00c9ff); border-radius: 3px;
+  }
+  .section-title a { color: #8e2de2; text-decoration: none; font-weight: 600; font-size: 0.8em; }
+  .games-grid { margin: 0 4%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; position: relative; z-index: 1; }
+  .game-card {
+    background: #fff; border-radius: 14px; padding: 12px 6px; text-align: center;
+    cursor: pointer; transition: 0.3s; box-shadow: 0 3px 15px rgba(142,45,226,0.08); border: 2px solid transparent;
+  }
+  .game-card:active { transform: scale(0.96); border-color: #8e2de2; }
+  .game-icon {
+    width: 55px; height: 55px; margin: 0 auto 8px;
+    background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6em;
+    box-shadow: 0 5px 15px rgba(102,126,234,0.3); overflow: hidden;
+  }
+  .game-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+  .game-card:nth-child(3n) .game-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .game-card:nth-child(3n+1) .game-icon { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .game-card:nth-child(3n+2) .game-icon { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  .game-name { font-size: 0.72em; font-weight: 600; color: #333; line-height: 1.3; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+  .game-tag { display: inline-block; margin-top: 4px; padding: 2px 7px; background: #fff0f5; color: #f5576c; border-radius: 10px; font-size: 0.6em; font-weight: 700; }
+  footer { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff; padding: 30px 4% 20px; margin-top: 30px; position: relative; z-index: 1; }
+  .footer-content { display: grid; grid-template-columns: 1fr; gap: 25px; margin-bottom: 25px; }
+  .footer-col h4 { color: #00c9ff; margin-bottom: 12px; font-size: 0.95em; }
+  .footer-col p, .footer-col a { color: #bbb; font-size: 0.82em; line-height: 1.9; text-decoration: none; display: block; }
+  .footer-col a:active { color: #fff; }
+  .footer-bottom { text-align: center; padding-top: 18px; border-top: 1px solid #333; color: #888; font-size: 0.78em; }
+  .wa-float {
+    position: fixed; bottom: 80px; right: 20px; width: 60px; height: 60px;
+    background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 20px rgba(37,211,102,0.5); z-index: 99; text-decoration: none; transition: 0.3s;
+  }
+  .wa-float:active { transform: scale(0.9); }
+  .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 300;
+    justify-content: center; align-items: flex-start; padding: 0; overflow-y: auto;
+  }
+  .modal.active { display: flex; }
+  .modal-content {
+    background: #fff; border-radius: 20px 20px 0 0; padding: 25px 20px 170px;
+    width: 100%; max-width: 600px; min-height: 100vh; position: relative; margin-top: auto;
+  }
+  .modal-close {
+    position: absolute; top: 15px; right: 18px; font-size: 1.8em; color: #999; cursor: pointer;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; transition: 0.3s; z-index: 5;
+  }
+  .modal-close:active { background: #f0f0f0; }
+  .modal h2 { color: #4a00e0; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; font-size: 1.2em; padding-right: 40px; }
+  .form-group { margin-bottom: 14px; position: relative; }
+  .form-group label { 
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 6px; color: #555; font-weight: 600; font-size: 0.88em; 
+  }
+  .form-group label .label-icon { font-size: 1.1em; }
+  .input-wrapper { position: relative; }
+  .input-wrapper .input-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 1.1em; pointer-events: none; z-index: 2;
+  }
+  .form-group input {
+    width: 100%; padding: 13px 14px 13px 42px;
+    border: 2px solid #e8e4ff; border-radius: 12px;
+    font-size: 0.95em; transition: all 0.3s ease;
+    background: #faf8ff;
+  }
+  .form-group input:focus { 
+    outline: none; 
+    border-color: #8e2de2; 
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(142,45,226,0.1);
+  }
+  .form-group input::placeholder { color: #aaa; }
+  .diamond-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; padding: 5px; }
+  .diamond-opt {
+    display: flex; align-items: center; gap: 8px; padding: 10px; background: #f5f7fb;
+    border: 2px solid transparent; border-radius: 12px; cursor: pointer; transition: 0.3s; text-align: left;
+  }
+  .diamond-opt:active { border-color: #8e2de2; transform: scale(0.98); }
+  .diamond-opt.selected { 
+    background: linear-gradient(135deg, #4a00e0, #8e2de2); 
+    color: #fff; border-color: #4a00e0;
+    box-shadow: 0 4px 12px rgba(74,0,224,0.3);
+  }
+  .coin-box {
+    width: 38px; height: 38px; background: #fff; border: 2px solid #e8e4ff; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.25em; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(142,45,226,0.12);
+  }
+  .diamond-opt.selected .coin-box { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.15); }
+  .item-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .diamond-opt .amount { font-weight: 700; font-size: 0.85em; line-height: 1.2; }
+  .diamond-opt .price { font-size: 0.78em; opacity: 0.8; }
+  .diamond-opt.selected .price { opacity: 1; }
+  .payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+  .pay-method {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px;
+    background: #f5f7fb; border: 2px solid transparent; border-radius: 12px;
+    cursor: pointer; transition: 0.3s;
+  }
+  .pay-method:active { border-color: #8e2de2; transform: scale(0.98); }
+  .pay-method.selected { 
+    background: linear-gradient(135deg, #4a00e0, #8e2de2); 
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(74,0,224,0.3);
+  }
+  .pay-logo {
+    width: 44px; height: 44px; background: #fff; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .pay-logo img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+  .pay-logo .pay-emoji { font-size: 1.5em; }
+  .pay-name { font-size: 0.78em; font-weight: 600; }
+  .btn {
+    position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 40px); max-width: 400px; padding: 15px;
+    background: linear-gradient(135deg, #4a00e0, #8e2de2); border: none; border-radius: 50px;
+    color: #fff; font-weight: 700; font-size: 0.95em; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(74,0,224,0.4); z-index: 10; letter-spacing: 0.5px;
+  }
+  .btn:active { transform: translateX(-50%) scale(0.97); }
+  .faq-item { background: #f5f7fb; padding: 14px 16px; margin: 10px 0; border-radius: 10px; border-left: 4px solid #8e2de2; }
+  .faq-item h4 { color: #4a00e0; margin-bottom: 6px; font-size: 0.95em; }
+  .faq-item p { color: #555; font-size: 0.85em; line-height: 1.6; }
+  .error-input {
+    border-color: #ff0040 !important; 
+    background-color: #fff0f3 !important;
+    box-shadow: 0 0 0 4px rgba(255, 0, 64, 0.15) !important;
+    animation: shake 0.4s;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  .success-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75); z-index: 400;
+    justify-content: center; align-items: center;
+    padding: 20px; backdrop-filter: blur(5px);
+  }
+  .success-overlay.active { display: flex; }
+  .success-modal {
+    background: #fff; border-radius: 24px; padding: 30px 25px;
+    max-width: 380px; width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .success-icon {
+    width: 80px; height: 80px; margin: 0 auto 15px;
+    background: linear-gradient(135deg, #4a00e0, #8e2de2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5em; color: #fff;
+    box-shadow: 0 10px 30px rgba(74,0,224,0.4);
+    animation: bounceIn 0.6s 0.2s both;
+  }
+  @keyframes bounceIn {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .success-modal h3 { color: #4a00e0; font-size: 1.4em; margin-bottom: 8px; }
+  .success-modal .success-sub { color: #777; font-size: 0.85em; margin-bottom: 20px; }
+  .success-details { background: #f5f7fb; border-radius: 14px; padding: 15px; text-align: left; margin-bottom: 20px; }
+  .success-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; font-size: 0.85em;
+    border-bottom: 1px solid #e8e4ff;
+  }
+  .success-row:last-child { border-bottom: none; }
+  .success-row .label { color: #777; }
+  .success-row .value { color: #333; font-weight: 600; text-align: right; max-width: 65%; }
+  .success-row .value.order-id { 
+    color: #4a00e0; font-weight: 700; 
+    display: flex; align-items: center; justify-content: flex-end; gap: 6px; 
+    word-break: break-all;
+  }
+  .copy-btn {
+    border: none; background: #ece6ff; color: #4a00e0;
+    width: 30px; height: 30px; border-radius: 8px;
+    font-size: 0.9em; cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: 0.2s; vertical-align: middle;
+  }
+  .copy-btn:active { transform: scale(0.85); }
+  .copy-btn.copied { background: #25D366; color: #fff; }
+  @media (min-width: 768px) {
+    .logo span { font-size: 1.3em; }
+    .logo-icon { width: 42px; height: 42px; }
+    header { padding: 15px 5%; }
+    .banner-custom img { height: 300px; }
+    .feature-card { padding: 20px 12px; }
+    .feature-icon { width: 55px; height: 55px; font-size: 2em; }
+    .feature-text h3 { font-size: 0.9em; }
+    .feature-text p { font-size: 0.75em; }
+    .section-title h2 { font-size: 1.3em; }
+    .games-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .game-icon { width: 65px; height: 65px; font-size: 1.8em; }
+    .game-name { font-size: 0.82em; }
+    .footer-content { grid-template-columns: repeat(2, 1fr); }
+    .modal-content { border-radius: 20px; min-height: auto; margin: auto; max-height: 90vh; overflow-y: auto; padding-bottom: 30px; }
+    .modal { align-items: center; padding: 20px; }
+    .diamond-options { grid-template-columns: repeat(3, 1fr); }
+    .payment-methods { grid-template-columns: repeat(4, 1fr); }
+    .wa-float { width: 65px; height: 65px; bottom: 90px; }
+    .wa-float svg { width: 35px; height: 35px; }
+    .btn { position: static; transform: none; width: 100%; max-width: 100%; border-radius: 12px; margin-top: 10px; box-shadow: 0 5px 15px rgba(74,0,224,0.3); }
+    .btn:active { transform: scale(0.98); }
+  }
+  @media (min-width: 1024px) {
+    .nav-desktop { display: flex; }
+    .hamburger { display: none; }
+    .banner-custom img { height: 400px; }
+    .games-grid { grid-template-columns: repeat(6, 1fr); gap: 15px; }
+    .game-icon { width: 75px; height: 75px; font-size: 2em; }
+    .game-name { font-size: 0.9em; }
+    .footer-content { grid-template-columns: repeat(4, 1fr); }
+    .diamond-options { grid-template-columns: repeat(4, 1fr); }
+    .payment-methods { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon" style="display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.4em; letter-spacing:-2px;">
+      <span style="color:#4a00e0;">F</span><span style="color:#00ffff; text-shadow: 0 0 2px #00ffff;">S</span>
+    </div>
+    <span>FAHRY STORE</span>
+  </div>
+  <nav class="nav-desktop">
+    <a href="#" onclick="showHome()">Beranda</a>
+    <a href="#" onclick="openModal('checkModal')">Cek Pesanan</a>
+    <a href="#" onclick="openModal('orderModal')">Cara Order</a>
+    <a href="#" onclick="openModal('faqModal')">FAQ</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <span class="close-menu" onclick="toggleMenu()">✕</span>
+  <a href="#" onclick="showHome(); toggleMenu()">🏠 Beranda</a>
+  <a href="#" onclick="openModal('checkModal'); toggleMenu()">🔍 Cek Pesanan</a>
+  <a href="#" onclick="openModal('orderModal'); toggleMenu()">📖 Cara Order</a>
+  <a href="#" onclick="openModal('faqModal'); toggleMenu()">❓ FAQ</a>
+</div>
+
+<div class="banner-custom">
+  <img src="images/banner.png" alt="FAHRY STORE Banner" onerror="this.style.display='none'">
+</div>
+
+<div class="search-section">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 Cari game favoritmu..." oninput="searchGame()">
+    <span class="search-icon">🔍</span>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature-card">
+    <div class="feature-icon">⚡</div>
+    <div class="feature-text"><h3>Proses Instan</h3><p>Diamond masuk 1-5 menit</p></div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">💰</div>
+    <div class="feature-text"><h3>Harga Termurah</h3><p>Dijamin lebih murah</p></div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔒</div>
+    <div class="feature-text"><h3>100% Aman</h3><p>Transaksi terpercaya</p></div>
+  </div>
+</div>
+
+<div class="section-title" id="games">
+  <h2>🎮 Game Populer</h2>
+  <a href="#">Lihat Semua →</a>
+</div>
+<div class="games-grid" id="gamesGrid"></div>
+
+<!-- MODAL TOP UP -->
+<div class="modal" id="topupModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('topupModal')">✕</span>
+    <h2 id="topupTitle">Top Up</h2>
+    <div class="form-group" id="idGroup">
+      <label><span class="label-icon">🆔</span> ID Pemain *</label>
+      <div class="input-wrapper">
+        <input type="text" id="playerId" placeholder="Masukkan ID Pemain" autocomplete="off">
+      </div>
+    </div>
+    <div class="form-group" id="serverGroup" style="display:none;">
+      <label><span class="label-icon">🖥️</span> ID Server *</label>
+      <div class="input-wrapper">
+        <span class="input-icon">🌐</span>
+        <input type="text" id="serverId" placeholder="Masukkan ID Server" autocomplete="off">
+      </div>
+    </div>
+    <label style="color:#555; font-weight:600; font-size:0.88em; display:flex; align-items:center; gap:6px;">
+      <span>💎</span> Pilih Nominal:
+    </label>
+    <div class="diamond-options" id="diamondOptions"></div>
+    <div class="form-group">
+      <label><span class="label-icon">✉️</span> Email *</label>
+      <div class="input-wrapper">
+        <span class="input-icon">✉️</span>
+        <input type="email" id="emailInput" placeholder="contoh@email.com" autocomplete="email">
+      </div>
+    </div>
+    <div class="form-group">
+      <label><span class="label-icon">📱</span> Nomor WhatsApp *</label>
+      <div class="input-wrapper">
+        <span class="input-icon">💬</span>
+        <input type="tel" id="waNumber" placeholder="08xxxxxxxxxx" autocomplete="tel">
+      </div>
+    </div>
+    <label style="color:#555; font-weight:600; font-size:0.88em; display:flex; align-items:center; gap:6px;">
+      <span>💳</span> Metode Pembayaran:
+    </label>
+    <div class="payment-methods" id="paySection"></div>
+    <button class="btn" onclick="processOrder()">BAYAR SEKARANG</button>
+  </div>
+</div>
+
+<!-- MODAL CEK PESANAN -->
+<div class="modal" id="checkModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('checkModal')">✕</span>
+    <h2>🔍 Cek Pesanan</h2>
+    <div class="form-group">
+      <label><span class="label-icon">🔎</span> Nomor Pesanan</label>
+      <div class="input-wrapper">
+        <span class="input-icon">#</span>
+        <input type="text" id="orderIdCheck" placeholder="Masukkan nomor pesanan" autocomplete="off">
+      </div>
+    </div>
+    <button class="btn" onclick="checkOrder()">Cek Pesanan</button>
+    <div id="checkResult" style="margin-top:20px;"></div>
+  </div>
+</div>
+
+<!-- MODAL CARA ORDER -->
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('orderModal')">✕</span>
+    <h2>📖 Cara Order</h2>
+    <div class="faq-item"><h4>1. Pilih Game</h4><p>Pilih game yang ingin di top up dari daftar game.</p></div>
+    <div class="faq-item"><h4>2. Masukkan ID</h4><p>Masukkan ID Pemain (dan ID Server jika diperlukan).</p></div>
+    <div class="faq-item"><h4>3. Pilih Nominal</h4><p>Pilih nominal diamond/UC/VP yang diinginkan.</p></div>
+    <div class="faq-item"><h4>4. Isi Kontak</h4><p>Masukkan Email dan Nomor WhatsApp untuk bukti pembayaran.</p></div>
+    <div class="faq-item"><h4>5. Pilih Pembayaran</h4><p>Pilih metode pembayaran.</p></div>
+    <div class="faq-item"><h4>6. Bayar</h4><p>Lakukan pembayaran, sistem otomatis memproses.</p></div>
+    <div class="faq-item"><h4>7. Selesai</h4><p>Diamond masuk 1-5 menit. Simpan nomor pesanan (pakai tombol copy).</p></div>
+  </div>
+</div>
+
+<!-- MODAL FAQ -->
+<div class="modal" id="faqModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('faqModal')">✕</span>
+    <h2>❓ FAQ</h2>
+    <div class="faq-item"><h4>Apakah aman?</h4><p>100% aman! Metode resmi & dipercaya ribuan gamer.</p></div>
+    <div class="faq-item"><h4>Berapa lama proses?</h4><p>Otomatis 1-5 menit setelah pembayaran berhasil.</p></div>
+    <div class="faq-item"><h4>Bagaimana jika tidak masuk?</h4><p>Hubungi admin via WhatsApp dengan nomor pesanan.</p></div>
+    <div class="faq-item"><h4>Perlu login akun?</h4><p>TIDAK! Cukup ID Pemain.</p></div>
+    <div class="faq-item"><h4>Metode pembayaran?</h4><p>DANA, OVO, GoPay, ShopeePay, QRIS, Transfer, Pulsa.</p></div>
+    <div class="faq-item"><h4>Minimum pembelian?</h4><p>Tidak ada. Bisa mulai dari nominal terkecil.</p></div>
+  </div>
+</div>
+
+<!-- CUSTOM SUCCESS MODAL -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">✓</div>
+    <h3>Pesanan Berhasil!</h3>
+    <p class="success-sub">Silakan lakukan pembayaran sesuai metode yang dipilih</p>
+    <div class="success-details" id="successDetails"></div>
+    <button class="btn-success-close" style="width:100%; padding:14px; background:linear-gradient(135deg,#4a00e0,#8e2de2); border:none; border-radius:50px; color:#fff; font-weight:700; font-size:0.95em; cursor:pointer; box-shadow:0 5px 15px rgba(74,0,224,0.3);" onclick="closeSuccessModal()">Mengerti</button>
+  </div>
+</div>
+
+<a href="https://wa.me/6281376947079" target="_blank" class="wa-float" title="Chat WhatsApp Admin">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>FAHRY STORE</h4>
+      <p>Platform top up game termurah dan terpercaya di Indonesia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <a href="#" onclick="showHome()">Beranda</a>
+      <a href="#" onclick="openModal('checkModal')">Cek Pesanan</a>
+      <a href="#" onclick="openModal('orderModal')">Cara Order</a>
+      <a href="#" onclick="openModal('faqModal')">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <p>📧 email: lawasmaegang@gmail.com</p>
+      <p>📱 WhatsApp: 0813-7694-7079</p>
+    </div>
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <a href="#">📘 Facebook</a>
+      <a href="#">📷 Instagram</a>
+      <a href="#">🎵 TikTok</a>
+      <a href="#">▶️ YouTube</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© All rights reserved. FAHRY STORE INDONESIAN</p>
+  </div>
+</footer>
+
+<script>
+  const games = [
+    {name:"Mobile Legends", icon:"images/ml.png", emoji:"⚔️", currencyIcon:"💎", tag:"HOT", needServer:true,
+      prices:[{a:"5 Diamond",p:"2.500"},{a:"12 Diamond",p:"5.500"},{a:"19 Diamond",p:"8.500"},{a:"28 Diamond",p:"12.000"},{a:"44 Diamond",p:"18.000"},{a:"59 Diamond",p:"23.000"},{a:"78 Diamond",p:"29.000"},{a:"86 Diamond",p:"32.000"},{a:"170 Diamond",p:"62.000"},{a:"240 Diamond",p:"87.000"},{a:"318 Diamond",p:"115.000"},{a:"429 Diamond",p:"155.000"},{a:"514 Diamond",p:"185.000"},{a:"600 Diamond",p:"215.000"},{a:"706 Diamond",p:"250.000"},{a:"878 Diamond",p:"310.000"},{a:"1050 Diamond",p:"370.000"},{a:"1220 Diamond",p:"430.000"},{a:"1412 Diamond",p:"495.000"},{a:"2010 Diamond",p:"700.000"},{a:"2901 Diamond",p:"1.010.000"},{a:"3688 Diamond",p:"1.285.000"},{a:"4384 Diamond",p:"1.525.000"},{a:"5532 Diamond",p:"1.925.000"},{a:"7706 Diamond",p:"2.680.000"},{a:"9288 Diamond",p:"3.230.000"},{a:"11000 Diamond",p:"3.830.000"},{a:"14000 Diamond",p:"4.870.000"},{a:"18000 Diamond",p:"6.260.000"},{a:"22000 Diamond",p:"7.650.000"}]},
+    {name:"Free Fire", icon:"images/ff.png", emoji:"🔥", currencyIcon:"💎", tag:"HOT", needServer:false,
+      prices:[{a:"5 Diamond",p:"1.500"},{a:"12 Diamond",p:"3.500"},{a:"25 Diamond",p:"7.000"},{a:"50 Diamond",p:"13.500"},{a:"70 Diamond",p:"18.500"},{a:"100 Diamond",p:"26.000"},{a:"140 Diamond",p:"36.000"},{a:"210 Diamond",p:"53.000"},{a:"280 Diamond",p:"70.000"},{a:"355 Diamond",p:"88.000"},{a:"425 Diamond",p:"105.000"},{a:"500 Diamond",p:"123.000"},{a:"600 Diamond",p:"148.000"},{a:"720 Diamond",p:"177.000"},{a:"1000 Diamond",p:"245.000"},{a:"1450 Diamond",p:"355.000"},{a:"2180 Diamond",p:"535.000"},{a:"2900 Diamond",p:"710.000"},{a:"3640 Diamond",p:"892.000"},{a:"4400 Diamond",p:"1.078.000"},{a:"5000 Diamond",p:"1.225.000"},{a:"6000 Diamond",p:"1.470.000"},{a:"7290 Diamond",p:"1.786.000"},{a:"9000 Diamond",p:"2.205.000"},{a:"11000 Diamond",p:"2.695.000"},{a:"14000 Diamond",p:"3.430.000"},{a:"18000 Diamond",p:"4.410.000"},{a:"22000 Diamond",p:"5.390.000"},{a:"28000 Diamond",p:"6.860.000"},{a:"35000 Diamond",p:"8.575.000"}]},
+    {name:"PUBG Mobile", icon:"images/pubg.png", emoji:"🎯", currencyIcon:"🪙", tag:"HOT", needServer:false,
+      prices:[{a:"25 UC",p:"7.000"},{a:"60 UC",p:"15.500"},{a:"100 UC",p:"25.000"},{a:"150 UC",p:"37.000"},{a:"300 UC",p:"72.000"},{a:"325 UC",p:"78.000"},{a:"600 UC",p:"142.000"},{a:"660 UC",p:"156.000"},{a:"1000 UC",p:"235.000"},{a:"1500 UC",p:"350.000"},{a:"1800 UC",p:"420.000"},{a:"2400 UC",p:"560.000"},{a:"3000 UC",p:"700.000"},{a:"3850 UC",p:"895.000"},{a:"5000 UC",p:"1.165.000"},{a:"6000 UC",p:"1.395.000"},{a:"7500 UC",p:"1.745.000"},{a:"8100 UC",p:"1.885.000"},{a:"10000 UC",p:"2.325.000"},{a:"12000 UC",p:"2.790.000"},{a:"15000 UC",p:"3.485.000"},{a:"18000 UC",p:"4.180.000"},{a:"20000 UC",p:"4.645.000"},{a:"24000 UC",p:"5.575.000"},{a:"30000 UC",p:"6.965.000"},{a:"36000 UC",p:"8.355.000"},{a:"40000 UC",p:"9.285.000"},{a:"50000 UC",p:"11.605.000"},{a:"60000 UC",p:"13.925.000"},{a:"80000 UC",p:"18.565.000"}]},
+    {name:"Valorant", icon:"images/valo.png", emoji:"💥", currencyIcon:"💠", tag:"NEW", needServer:false,
+      prices:[{a:"50 VP",p:"7.000"},{a:"125 VP",p:"15.500"},{a:"200 VP",p:"24.500"},{a:"300 VP",p:"36.500"},{a:"420 VP",p:"50.500"},{a:"500 VP",p:"60.000"},{a:"600 VP",p:"72.000"},{a:"700 VP",p:"84.000"},{a:"1000 VP",p:"120.000"},{a:"1375 VP",p:"165.000"},{a:"1500 VP",p:"180.000"},{a:"1800 VP",p:"216.000"},{a:"2000 VP",p:"240.000"},{a:"2400 VP",p:"288.000"},{a:"3000 VP",p:"360.000"},{a:"3650 VP",p:"438.000"},{a:"4000 VP",p:"480.000"},{a:"5000 VP",p:"600.000"},{a:"6000 VP",p:"720.000"},{a:"7000 VP",p:"840.000"},{a:"8150 VP",p:"978.000"},{a:"10000 VP",p:"1.200.000"},{a:"12000 VP",p:"1.440.000"},{a:"15000 VP",p:"1.800.000"},{a:"18000 VP",p:"2.160.000"},{a:"20000 VP",p:"2.400.000"},{a:"25000 VP",p:"3.000.000"},{a:"30000 VP",p:"3.600.000"},{a:"40000 VP",p:"4.800.000"},{a:"50000 VP",p:"6.000.000"}]},
+    {name:"Genshin Impact", icon:"images/genshin.png", emoji:"🌟", currencyIcon:"💠", needServer:true,
+      prices:[{a:"30 Crystal",p:"8.500"},{a:"60 Crystal",p:"16.500"},{a:"100 Crystal",p:"27.000"},{a:"150 Crystal",p:"40.000"},{a:"300 Crystal",p:"79.000"},{a:"500 Crystal",p:"131.000"},{a:"600 Crystal",p:"158.000"},{a:"800 Crystal",p:"210.000"},{a:"980 Crystal",p:"258.000"},{a:"1200 Crystal",p:"315.000"},{a:"1500 Crystal",p:"393.000"},{a:"1800 Crystal",p:"472.000"},{a:"1980 Crystal",p:"519.000"},{a:"2400 Crystal",p:"630.000"},{a:"3000 Crystal",p:"787.000"},{a:"3280 Crystal",p:"860.000"},{a:"4000 Crystal",p:"1.050.000"},{a:"5000 Crystal",p:"1.312.000"},{a:"6000 Crystal",p:"1.575.000"},{a:"6480 Crystal",p:"1.700.000"},{a:"8000 Crystal",p:"2.100.000"},{a:"9800 Crystal",p:"2.572.000"},{a:"10000 Crystal",p:"2.625.000"},{a:"12000 Crystal",p:"3.150.000"},{a:"15000 Crystal",p:"3.937.000"},{a:"18000 Crystal",p:"4.725.000"},{a:"20000 Crystal",p:"5.250.000"},{a:"25000 Crystal",p:"6.562.000"},{a:"30000 Crystal",p:"7.875.000"},{a:"40000 Crystal",p:"10.500.000"}]},
+    {name:"Honkai Star Rail", icon:"images/hsr.png", emoji:"🚂", currencyIcon:"💠", needServer:true,
+      prices:[{a:"30 Shard",p:"8.500"},{a:"60 Shard",p:"16.500"},{a:"100 Shard",p:"27.000"},{a:"150 Shard",p:"40.000"},{a:"300 Shard",p:"79.000"},{a:"500 Shard",p:"131.000"},{a:"600 Shard",p:"158.000"},{a:"800 Shard",p:"210.000"},{a:"980 Shard",p:"258.000"},{a:"1200 Shard",p:"315.000"},{a:"1500 Shard",p:"393.000"},{a:"1800 Shard",p:"472.000"},{a:"1980 Shard",p:"519.000"},{a:"2400 Shard",p:"630.000"},{a:"3000 Shard",p:"787.000"},{a:"3280 Shard",p:"860.000"},{a:"4000 Shard",p:"1.050.000"},{a:"5000 Shard",p:"1.312.000"},{a:"6000 Shard",p:"1.575.000"},{a:"6480 Shard",p:"1.700.000"},{a:"8000 Shard",p:"2.100.000"},{a:"9800 Shard",p:"2.572.000"},{a:"10000 Shard",p:"2.625.000"},{a:"12000 Shard",p:"3.150.000"},{a:"15000 Shard",p:"3.937.000"},{a:"18000 Shard",p:"4.725.000"},{a:"20000 Shard",p:"5.250.000"},{a:"25000 Shard",p:"6.562.000"},{a:"30000 Shard",p:"7.875.000"},{a:"40000 Shard",p:"10.500.000"}]},
+    {name:"Call of Duty Mobile", icon:"images/codm.png", emoji:"🔫", currencyIcon:"🪙", needServer:false,
+      prices:[{a:"30 CP",p:"8.000"},{a:"80 CP",p:"19.500"},{a:"120 CP",p:"29.000"},{a:"200 CP",p:"48.000"},{a:"300 CP",p:"72.000"},{a:"420 CP",p:"100.000"},{a:"500 CP",p:"119.000"},{a:"600 CP",p:"143.000"},{a:"800 CP",p:"190.000"},{a:"880 CP",p:"209.000"},{a:"1000 CP",p:"237.000"},{a:"1200 CP",p:"285.000"},{a:"1500 CP",p:"356.000"},{a:"1800 CP",p:"427.000"},{a:"2000 CP",p:"475.000"},{a:"2400 CP",p:"570.000"},{a:"3000 CP",p:"712.000"},{a:"3600 CP",p:"855.000"},{a:"4000 CP",p:"950.000"},{a:"5000 CP",p:"1.187.000"},{a:"6000 CP",p:"1.425.000"},{a:"7000 CP",p:"1.662.000"},{a:"8000 CP",p:"1.900.000"},{a:"10000 CP",p:"2.375.000"},{a:"12000 CP",p:"2.850.000"},{a:"15000 CP",p:"3.562.000"},{a:"18000 CP",p:"4.275.000"},{a:"20000 CP",p:"4.750.000"},{a:"25000 CP",p:"5.937.000"},{a:"30000 CP",p:"7.125.000"}]},
+    {name:"Arena of Valor", icon:"images/aov.png", emoji:"🛡️", currencyIcon:"🎫", needServer:false,
+      prices:[{a:"10 Voucher",p:"3.000"},{a:"20 Voucher",p:"5.500"},{a:"30 Voucher",p:"8.000"},{a:"40 Voucher",p:"10.500"},{a:"60 Voucher",p:"15.500"},{a:"80 Voucher",p:"20.500"},{a:"100 Voucher",p:"25.500"},{a:"150 Voucher",p:"38.000"},{a:"200 Voucher",p:"50.500"},{a:"250 Voucher",p:"63.000"},{a:"300 Voucher",p:"75.500"},{a:"400 Voucher",p:"100.500"},{a:"500 Voucher",p:"125.500"},{a:"600 Voucher",p:"150.500"},{a:"700 Voucher",p:"175.500"},{a:"800 Voucher",p:"200.500"},{a:"1000 Voucher",p:"250.500"},{a:"1200 Voucher",p:"300.500"},{a:"1500 Voucher",p:"375.500"},{a:"1800 Voucher",p:"450.500"},{a:"2000 Voucher",p:"500.500"},{a:"2500 Voucher",p:"625.500"},{a:"3000 Voucher",p:"750.500"},{a:"4000 Voucher",p:"1.000.500"},{a:"5000 Voucher",p:"1.250.500"},{a:"6000 Voucher",p:"1.500.500"},{a:"8000 Voucher",p:"2.000.500"},{a:"10000 Voucher",p:"2.500.500"},{a:"15000 Voucher",p:"3.750.500"},{a:"20000 Voucher",p:"5.000.500"}]},
+    {name:"Wild Rift", icon:"images/wr.png", emoji:"🏆", currencyIcon:"💠", needServer:false,
+      prices:[{a:"25 Wild Core",p:"7.500"},{a:"50 Wild Core",p:"14.500"},{a:"75 Wild Core",p:"21.000"},{a:"100 Wild Core",p:"27.500"},{a:"150 Wild Core",p:"40.500"},{a:"190 Wild Core",p:"51.000"},{a:"250 Wild Core",p:"67.000"},{a:"300 Wild Core",p:"80.000"},{a:"370 Wild Core",p:"98.500"},{a:"500 Wild Core",p:"132.500"},{a:"600 Wild Core",p:"159.000"},{a:"750 Wild Core",p:"198.500"},{a:"900 Wild Core",p:"238.000"},{a:"1000 Wild Core",p:"264.500"},{a:"1200 Wild Core",p:"317.000"},{a:"1500 Wild Core",p:"396.000"},{a:"1800 Wild Core",p:"475.000"},{a:"1900 Wild Core",p:"501.500"},{a:"2400 Wild Core",p:"633.500"},{a:"3000 Wild Core",p:"792.000"},{a:"3600 Wild Core",p:"950.000"},{a:"4000 Wild Core",p:"1.057.500"},{a:"5000 Wild Core",p:"1.321.500"},{a:"6000 Wild Core",p:"1.585.500"},{a:"7500 Wild Core",p:"1.981.500"},{a:"9000 Wild Core",p:"2.377.500"},{a:"10000 Wild Core",p:"2.642.500"},{a:"12000 Wild Core",p:"3.170.500"},{a:"15000 Wild Core",p:"3.962.500"},{a:"20000 Wild Core",p:"5.283.500"}]},
+    {name:"Ragnarok M", icon:"images/ro.png", emoji:"🗡️", currencyIcon:"🐱", needServer:false,
+      prices:[{a:"20 Coin",p:"6.000"},{a:"40 Coin",p:"11.500"},{a:"60 Coin",p:"17.000"},{a:"100 Coin",p:"28.000"},{a:"150 Coin",p:"41.500"},{a:"200 Coin",p:"55.000"},{a:"300 Coin",p:"82.000"},{a:"400 Coin",p:"109.000"},{a:"500 Coin",p:"136.000"},{a:"600 Coin",p:"163.000"},{a:"800 Coin",p:"217.000"},{a:"1000 Coin",p:"271.000"},{a:"1200 Coin",p:"325.000"},{a:"1500 Coin",p:"406.000"},{a:"1800 Coin",p:"487.000"},{a:"2000 Coin",p:"542.000"},{a:"2500 Coin",p:"677.000"},{a:"3000 Coin",p:"812.000"},{a:"4000 Coin",p:"1.082.000"},{a:"5000 Coin",p:"1.352.000"},{a:"6000 Coin",p:"1.622.000"},{a:"8000 Coin",p:"2.163.000"},{a:"10000 Coin",p:"2.703.000"},{a:"12000 Coin",p:"3.244.000"},{a:"15000 Coin",p:"4.055.000"},{a:"18000 Coin",p:"4.866.000"},{a:"20000 Coin",p:"5.406.000"},{a:"25000 Coin",p:"6.758.000"},{a:"30000 Coin",p:"8.109.000"},{a:"40000 Coin",p:"10.812.000"}]},
+    {name:"Clash of Clans", icon:"images/coc.png", emoji:"🏰", currencyIcon:"💎", needServer:false,
+      prices:[{a:"30 Gems",p:"8.000"},{a:"50 Gems",p:"13.000"},{a:"80 Gems",p:"20.500"},{a:"120 Gems",p:"30.500"},{a:"200 Gems",p:"50.500"},{a:"300 Gems",p:"75.500"},{a:"400 Gems",p:"100.500"},{a:"500 Gems",p:"125.500"},{a:"600 Gems",p:"150.500"},{a:"800 Gems",p:"200.500"},{a:"1000 Gems",p:"250.500"},{a:"1200 Gems",p:"300.500"},{a:"1500 Gems",p:"375.500"},{a:"2000 Gems",p:"500.500"},{a:"2500 Gems",p:"625.500"},{a:"3000 Gems",p:"750.500"},{a:"4000 Gems",p:"1.000.500"},{a:"5000 Gems",p:"1.250.500"},{a:"6000 Gems",p:"1.500.500"},{a:"6500 Gems",p:"1.625.500"},{a:"8000 Gems",p:"2.000.500"},{a:"10000 Gems",p:"2.500.500"},{a:"12000 Gems",p:"3.000.500"},{a:"15000 Gems",p:"3.750.500"},{a:"18000 Gems",p:"4.500.500"},{a:"20000 Gems",p:"5.000.500"},{a:"25000 Gems",p:"6.250.500"},{a:"30000 Gems",p:"7.500.500"},{a:"40000 Gems",p:"10.000.500"},{a:"50000 Gems",p:"12.500.500"}]},
+    {name:"Clash Royale", icon:"images/cr.png", emoji:"👑", currencyIcon:"💎", needServer:false,
+      prices:[{a:"30 Gems",p:"8.000"},{a:"50 Gems",p:"13.000"},{a:"80 Gems",p:"20.500"},{a:"120 Gems",p:"30.500"},{a:"200 Gems",p:"50.500"},{a:"300 Gems",p:"75.500"},{a:"400 Gems",p:"100.500"},{a:"500 Gems",p:"125.500"},{a:"600 Gems",p:"150.500"},{a:"800 Gems",p:"200.500"},{a:"1000 Gems",p:"250.500"},{a:"1200 Gems",p:"300.500"},{a:"1500 Gems",p:"375.500"},{a:"2000 Gems",p:"500.500"},{a:"2500 Gems",p:"625.500"},{a:"3000 Gems",p:"750.500"},{a:"4000 Gems",p:"1.000.500"},{a:"5000 Gems",p:"1.250.500"},{a:"6000 Gems",p:"1.500.500"},{a:"8000 Gems",p:"2.000.500"},{a:"10000 Gems",p:"2.500.500"},{a:"12000 Gems",p:"3.000.500"},{a:"15000 Gems",p:"3.750.500"},{a:"18000 Gems",p:"4.500.500"},{a:"20000 Gems",p:"5.000.500"},{a:"25000 Gems",p:"6.250.500"},{a:"30000 Gems",p:"7.500.500"},{a:"40000 Gems",p:"10.000.500"},{a:"50000 Gems",p:"12.500.500"},{a:"60000 Gems",p:"15.000.500"}]},
+    {name:"Roblox", icon:"images/roblox.png", emoji:"🧱", currencyIcon:"💰", needServer:false,
+      prices:[{a:"25 Robux",p:"6.500"},{a:"50 Robux",p:"12.500"},{a:"80 Robux",p:"19.500"},{a:"100 Robux",p:"24.500"},{a:"200 Robux",p:"48.500"},{a:"300 Robux",p:"72.500"},{a:"400 Robux",p:"96.500"},{a:"500 Robux",p:"120.500"},{a:"600 Robux",p:"144.500"},{a:"800 Robux",p:"192.500"},{a:"1000 Robux",p:"240.500"},{a:"1200 Robux",p:"288.500"},{a:"1500 Robux",p:"360.500"},{a:"1700 Robux",p:"408.500"},{a:"2000 Robux",p:"480.500"},{a:"2500 Robux",p:"600.500"},{a:"3000 Robux",p:"720.500"},{a:"4000 Robux",p:"960.500"},{a:"4500 Robux",p:"1.080.500"},{a:"5000 Robux",p:"1.200.500"},{a:"6000 Robux",p:"1.440.500"},{a:"7500 Robux",p:"1.800.500"},{a:"8000 Robux",p:"1.920.500"},{a:"10000 Robux",p:"2.400.500"},{a:"12000 Robux",p:"2.880.500"},{a:"15000 Robux",p:"3.600.500"},{a:"18000 Robux",p:"4.320.500"},{a:"20000 Robux",p:"4.800.500"},{a:"25000 Robux",p:"6.000.500"},{a:"30000 Robux",p:"7.200.500"}]},
+    {name:"Minecraft", icon:"images/mc.png", emoji:"⛏️", currencyIcon:"⛏️", needServer:false,
+      prices:[{a:"100 Minecoin",p:"6.500"},{a:"200 Minecoin",p:"12.500"},{a:"320 Minecoin",p:"19.500"},{a:"500 Minecoin",p:"30.500"},{a:"600 Minecoin",p:"36.500"},{a:"800 Minecoin",p:"48.500"},{a:"1000 Minecoin",p:"60.500"},{a:"1020 Minecoin",p:"61.500"},{a:"1500 Minecoin",p:"90.500"},{a:"1800 Minecoin",p:"108.500"},{a:"2000 Minecoin",p:"120.500"},{a:"2050 Minecoin",p:"123.500"},{a:"2500 Minecoin",p:"150.500"},{a:"3000 Minecoin",p:"180.500"},{a:"3500 Minecoin",p:"210.500"},{a:"4000 Minecoin",p:"240.500"},{a:"5000 Minecoin",p:"300.500"},{a:"6000 Minecoin",p:"360.500"},{a:"7000 Minecoin",p:"420.500"},{a:"8000 Minecoin",p:"480.500"},{a:"10000 Minecoin",p:"600.500"},{a:"12000 Minecoin",p:"720.500"},{a:"15000 Minecoin",p:"900.500"},{a:"18000 Minecoin",p:"1.080.500"},{a:"20000 Minecoin",p:"1.200.500"},{a:"25000 Minecoin",p:"1.500.500"},{a:"30000 Minecoin",p:"1.800.500"},{a:"40000 Minecoin",p:"2.400.500"},{a:"50000 Minecoin",p:"3.000.500"},{a:"60000 Minecoin",p:"3.600.500"}]},
+    {name:"Fortnite", icon:"images/fortnite.png", emoji:"🏗️", currencyIcon:"🪙", needServer:false,
+      prices:[{a:"500 V-Bucks",p:"60.000"},{a:"800 V-Bucks",p:"96.000"},{a:"1000 V-Bucks",p:"120.000"},{a:"1200 V-Bucks",p:"144.000"},{a:"1500 V-Bucks",p:"180.000"},{a:"1800 V-Bucks",p:"216.000"},{a:"2000 V-Bucks",p:"240.000"},{a:"2200 V-Bucks",p:"264.000"},{a:"2500 V-Bucks",p:"300.000"},{a:"2800 V-Bucks",p:"336.000"},{a:"3000 V-Bucks",p:"360.000"},{a:"3500 V-Bucks",p:"420.000"},{a:"4000 V-Bucks",p:"480.000"},{a:"4500 V-Bucks",p:"540.000"},{a:"5000 V-Bucks",p:"600.000"},{a:"5500 V-Bucks",p:"660.000"},{a:"6000 V-Bucks",p:"720.000"},{a:"7000 V-Bucks",p:"840.000"},{a:"8000 V-Bucks",p:"960.000"},{a:"9000 V-Bucks",p:"1.080.000"},{a:"10000 V-Bucks",p:"1.200.000"},{a:"11000 V-Bucks",p:"1.320.000"},{a:"12000 V-Bucks",p:"1.440.000"},{a:"13500 V-Bucks",p:"1.620.000"},{a:"15000 V-Bucks",p:"1.800.000"},{a:"18000 V-Bucks",p:"2.160.000"},{a:"20000 V-Bucks",p:"2.400.000"},{a:"25000 V-Bucks",p:"3.000.000"},{a:"30000 V-Bucks",p:"3.600.000"},{a:"40000 V-Bucks",p:"4.800.000"}]},
+    {name:"Stumble Guys", icon:"images/sg.png", emoji:"🏃", currencyIcon:"💎", needServer:false,
+      prices:[{a:"25 Gems",p:"6.500"},{a:"50 Gems",p:"12.500"},{a:"100 Gems",p:"24.500"},{a:"150 Gems",p:"36.500"},{a:"200 Gems",p:"48.500"},{a:"300 Gems",p:"72.500"},{a:"400 Gems",p:"96.500"},{a:"500 Gems",p:"120.500"},{a:"600 Gems",p:"144.500"},{a:"700 Gems",p:"168.500"},{a:"800 Gems",p:"192.500"},{a:"1000 Gems",p:"240.500"},{a:"1200 Gems",p:"288.500"},{a:"1500 Gems",p:"360.500"},{a:"1800 Gems",p:"432.500"},{a:"2000 Gems",p:"480.500"},{a:"2500 Gems",p:"600.500"},{a:"3000 Gems",p:"720.500"},{a:"4000 Gems",p:"960.500"},{a:"5000 Gems",p:"1.200.500"},{a:"6000 Gems",p:"1.440.500"},{a:"8000 Gems",p:"1.920.500"},{a:"10000 Gems",p:"2.400.500"},{a:"12000 Gems",p:"2.880.500"},{a:"15000 Gems",p:"3.600.500"},{a:"18000 Gems",p:"4.320.500"},{a:"20000 Gems",p:"4.800.500"},{a:"25000 Gems",p:"6.000.500"},{a:"30000 Gems",p:"7.200.500"},{a:"40000 Gems",p:"9.600.500"}]},
+    {name:"Higgs Domino", icon:"images/higgs.png", emoji:"🎴", currencyIcon:"🎴", tag:"HOT", needServer:true,
+      prices:[{a:"500M Chip",p:"7.500"},{a:"1B Chip",p:"14.500"},{a:"2B Chip",p:"28.500"},{a:"3B Chip",p:"42.500"},{a:"4B Chip",p:"56.500"},{a:"5B Chip",p:"70.500"},{a:"6B Chip",p:"84.500"},{a:"8B Chip",p:"112.500"},{a:"10B Chip",p:"140.500"},{a:"12B Chip",p:"168.500"},{a:"15B Chip",p:"210.500"},{a:"18B Chip",p:"252.500"},{a:"20B Chip",p:"280.500"},{a:"25B Chip",p:"350.500"},{a:"30B Chip",p:"420.500"},{a:"35B Chip",p:"490.500"},{a:"40B Chip",p:"560.500"},{a:"50B Chip",p:"700.500"},{a:"60B Chip",p:"840.500"},{a:"70B Chip",p:"980.500"},{a:"80B Chip",p:"1.120.500"},{a:"100B Chip",p:"1.400.500"},{a:"120B Chip",p:"1.680.500"},{a:"150B Chip",p:"2.100.500"},{a:"200B Chip",p:"2.800.500"},{a:"250B Chip",p:"3.500.500"},{a:"300B Chip",p:"4.200.500"},{a:"400B Chip",p:"5.600.500"},{a:"500B Chip",p:"7.000.500"},{a:"1T Chip",p:"14.000.500"}]},
+    {name:"Point Blank", icon:"images/pb.png", emoji:"🎖️", currencyIcon:"💵", needServer:false,
+      prices:[{a:"1.000 Cash",p:"5.500"},{a:"2.500 Cash",p:"13.500"},{a:"5.000 Cash",p:"26.500"},{a:"8.000 Cash",p:"42.000"},{a:"10.000 Cash",p:"52.500"},{a:"12.000 Cash",p:"63.000"},{a:"15.000 Cash",p:"78.500"},{a:"18.000 Cash",p:"94.000"},{a:"20.000 Cash",p:"104.500"},{a:"25.000 Cash",p:"130.500"},{a:"30.000 Cash",p:"156.500"},{a:"35.000 Cash",p:"182.500"},{a:"40.000 Cash",p:"208.500"},{a:"50.000 Cash",p:"260.500"},{a:"60.000 Cash",p:"312.500"},{a:"70.000 Cash",p:"364.500"},{a:"80.000 Cash",p:"416.500"},{a:"100.000 Cash",p:"520.500"},{a:"120.000 Cash",p:"624.500"},{a:"150.000 Cash",p:"780.500"},{a:"180.000 Cash",p:"936.500"},{a:"200.000 Cash",p:"1.040.500"},{a:"250.000 Cash",p:"1.300.500"},{a:"300.000 Cash",p:"1.560.500"},{a:"400.000 Cash",p:"2.080.500"},{a:"500.000 Cash",p:"2.600.500"},{a:"600.000 Cash",p:"3.120.500"},{a:"800.000 Cash",p:"4.160.500"},{a:"1.000.000 Cash",p:"5.200.500"},{a:"1.500.000 Cash",p:"7.800.500"}]},
+    {name:"Super Sus", icon:"images/sus.png", emoji:"🕵️", currencyIcon:"⭐", needServer:false,
+      prices:[{a:"20 Star",p:"6.000"},{a:"40 Star",p:"11.500"},{a:"60 Star",p:"17.000"},{a:"100 Star",p:"28.000"},{a:"150 Star",p:"41.500"},{a:"200 Star",p:"55.000"},{a:"300 Star",p:"82.000"},{a:"400 Star",p:"109.000"},{a:"500 Star",p:"136.000"},{a:"600 Star",p:"163.000"},{a:"800 Star",p:"217.000"},{a:"1000 Star",p:"271.000"},{a:"1200 Star",p:"325.000"},{a:"1500 Star",p:"406.000"},{a:"1800 Star",p:"487.000"},{a:"2000 Star",p:"542.000"},{a:"2500 Star",p:"677.000"},{a:"3000 Star",p:"812.000"},{a:"4000 Star",p:"1.082.000"},{a:"5000 Star",p:"1.352.000"},{a:"6000 Star",p:"1.622.000"},{a:"8000 Star",p:"2.163.000"},{a:"10000 Star",p:"2.703.000"},{a:"12000 Star",p:"3.244.000"},{a:"15000 Star",p:"4.055.000"},{a:"18000 Star",p:"4.866.000"},{a:"20000 Star",p:"5.406.000"},{a:"25000 Star",p:"6.758.000"},{a:"30000 Star",p:"8.109.000"},{a:"40000 Star",p:"10.812.000"}]},
+    {name:"Delta Force", icon:"images/df.png", emoji:"🪖", currencyIcon:"🪙", tag:"NEW", needServer:false,
+      prices:[{a:"20 Credits",p:"6.000"},{a:"40 Credits",p:"11.500"},{a:"60 Credits",p:"17.000"},{a:"100 Credits",p:"28.000"},{a:"150 Credits",p:"41.500"},{a:"200 Credits",p:"55.000"},{a:"300 Credits",p:"82.000"},{a:"330 Credits",p:"90.000"},{a:"500 Credits",p:"136.000"},{a:"600 Credits",p:"163.000"},{a:"800 Credits",p:"217.000"},{a:"1000 Credits",p:"271.000"},{a:"1080 Credits",p:"291.000"},{a:"1500 Credits",p:"406.000"},{a:"1800 Credits",p:"487.000"},{a:"2000 Credits",p:"542.000"},{a:"2160 Credits",p:"583.000"},{a:"2500 Credits",p:"677.000"},{a:"3000 Credits",p:"812.000"},{a:"4000 Credits",p:"1.082.000"},{a:"5000 Credits",p:"1.352.000"},{a:"6000 Credits",p:"1.622.000"},{a:"8000 Credits",p:"2.163.000"},{a:"10000 Credits",p:"2.703.000"},{a:"12000 Credits",p:"3.244.000"},{a:"15000 Credits",p:"4.055.000"},{a:"18000 Credits",p:"4.866.000"},{a:"20000 Credits",p:"5.406.000"},{a:"25000 Credits",p:"6.758.000"},{a:"30000 Credits",p:"8.109.000"}]},
+    {name:"Wuthering Waves", icon:"images/wuwa.png", emoji:"🌊", currencyIcon:"💠", tag:"NEW", needServer:true,
+      prices:[{a:"30 Lunite",p:"8.500"},{a:"60 Lunite",p:"16.500"},{a:"100 Lunite",p:"27.000"},{a:"150 Lunite",p:"40.000"},{a:"300 Lunite",p:"79.000"},{a:"500 Lunite",p:"131.000"},{a:"600 Lunite",p:"158.000"},{a:"800 Lunite",p:"210.000"},{a:"980 Lunite",p:"258.000"},{a:"1200 Lunite",p:"315.000"},{a:"1500 Lunite",p:"393.000"},{a:"1800 Lunite",p:"472.000"},{a:"1980 Lunite",p:"519.000"},{a:"2400 Lunite",p:"630.000"},{a:"3000 Lunite",p:"787.000"},{a:"3280 Lunite",p:"860.000"},{a:"4000 Lunite",p:"1.050.000"},{a:"5000 Lunite",p:"1.312.000"},{a:"6000 Lunite",p:"1.575.000"},{a:"6480 Lunite",p:"1.700.000"},{a:"8000 Lunite",p:"2.100.000"},{a:"9800 Lunite",p:"2.572.000"},{a:"10000 Lunite",p:"2.625.000"},{a:"12000 Lunite",p:"3.150.000"},{a:"15000 Lunite",p:"3.937.000"},{a:"18000 Lunite",p:"4.725.000"},{a:"20000 Lunite",p:"5.250.000"},{a:"25000 Lunite",p:"6.562.000"},{a:"30000 Lunite",p:"7.875.000"},{a:"40000 Lunite",p:"10.500.000"}]}
+  ];
+
+  const paymentMethods = [
+    {name:'DANA', icon:'images/pay/dana.png', emoji:'💙'},
+    {name:'OVO', icon:'images/pay/ovo.png', emoji:'💜'},
+    {name:'GoPay', icon:'images/pay/gopay.png', emoji:'💚'},
+    {name:'ShopeePay', icon:'images/pay/shopeepay.png', emoji:'🧡'},
+    {name:'QRIS', icon:'images/pay/qris.png', emoji:'📱'},
+    {name:'BCA', icon:'images/pay/bca.png', emoji:'🏦'},
+    {name:'BRI', icon:'images/pay/bri.png', emoji:'🏦'},
+    {name:'Pulsa', icon:'images/pay/pulsa.png', emoji:'📞'}
+  ];
+
+  function renderPayments() {
+    const sec = document.getElementById('paySection');
+    sec.innerHTML = '';
+    paymentMethods.forEach(pm => {
+      const d = document.createElement('div');
+      d.className = 'pay-method';
+      d.innerHTML = `
+        <div class="pay-logo">
+          <img src="${pm.icon}" alt="${pm.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="pay-emoji" style="display:none;">${pm.emoji}</span>
+        </div>
+        <span class="pay-name">${pm.name}</span>
+      `;
+      d.onclick = () => selectPay(d, pm.name);
+      sec.appendChild(d);
+    });
+  }
+  renderPayments();
+
+  const grid = document.getElementById('gamesGrid');
+  function renderGames(list) {
+    grid.innerHTML = '';
+    list.forEach((g) => {
+      const realIdx = games.indexOf(g);
+      const card = document.createElement('div');
+      card.className = 'game-card';
+      const iconContent = g.icon.startsWith('images/') 
+        ? `<img src="${g.icon}" alt="${g.name}" onerror="this.parentElement.innerHTML='${g.emoji}'">`
+        : g.emoji;
+      card.innerHTML = `
+        <div class="game-icon">${iconContent}</div>
+        <div class="game-name">${g.name}</div>
+        ${g.tag ? `<div class="game-tag">${g.tag}</div>` : ''}
+      `;
+      card.onclick = () => openTopup(realIdx);
+      grid.appendChild(card);
+    });
+  }
+  renderGames(games);
+
+  function searchGame() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = games.filter(g => g.name.toLowerCase().includes(q));
+    renderGames(filtered);
+  }
+
+  let currentGame = null, selectedDiamond = null, selectedPayment = null;
+
+  document.addEventListener('focusin', (e) => {
+    if (e.target.tagName === 'INPUT') {
+      setTimeout(() => { e.target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+    }
+  });
+
+  function openTopup(idx) {
+    currentGame = games[idx];
+    selectedDiamond = null; selectedPayment = null;
+    document.getElementById('topupTitle').textContent = `Top Up ${currentGame.name}`;
+    const pid = document.getElementById('playerId');
+    const sid = document.getElementById('serverId');
+    const email = document.getElementById('emailInput');
+    const wa = document.getElementById('waNumber');
+    pid.value = ''; sid.value = ''; email.value = ''; wa.value = '';
+    [pid, sid, email, wa].forEach(el => el.classList.remove('error-input'));
+    document.getElementById('serverGroup').style.display = currentGame.needServer ? 'block' : 'none';
+    const opts = document.getElementById('diamondOptions');
+    opts.innerHTML = '';
+    currentGame.prices.forEach((p) => {
+      const d = document.createElement('div');
+      d.className = 'diamond-opt';
+      d.innerHTML = `
+        <div class="coin-box">${currentGame.currencyIcon}</div>
+        <div class="item-info">
+          <div class="amount">${p.a}</div>
+          <div class="price">Rp ${p.p}</div>
+        </div>
+      `;
+      d.onclick = () => {
+        document.querySelectorAll('.diamond-opt').forEach(x=>x.classList.remove('selected'));
+        d.classList.add('selected');
+        selectedDiamond = p;
+        setTimeout(() => {
+          const paySec = document.getElementById('paySection');
+          if(paySec) paySec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      };
+      opts.appendChild(d);
+    });
+    document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('selected'));
+    openModal('topupModal');
+  }
+
+  function selectPay(el, method) {
+    document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedPayment = method;
+  }
+
+  function generateOrderId() {
+    const d = new Date();
+    const rand = Math.floor(Math.random()*100000).toString().padStart(5,'0');
+    return 'FS' + d.getFullYear() + (d.getMonth()+1).toString().padStart(2,'0') + d.getDate().toString().padStart(2,'0') + d.getHours().toString().padStart(2,'0') + d.getMinutes().toString().padStart(2,'0') + rand;
+  }
+
+  function copyOrderId(text, btn) {
+    const done = () => {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function showSuccessModal(orderData) {
+    const details = document.getElementById('successDetails');
+    details.innerHTML = `
+      <div class="success-row">
+        <span class="label">No. Pesanan</span>
+        <span class="value order-id">${orderData.orderId}<button class="copy-btn" onclick="copyOrderId('${orderData.orderId}', this)" title="Salin nomor pesanan">📋</button></span>
+      </div>
+      <div class="success-row">
+        <span class="label">Game</span>
+        <span class="value">${orderData.game}</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Item</span>
+        <span class="value">${orderData.item}</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Harga</span>
+        <span class="value" style="color:#4a00e0;">Rp ${orderData.price}</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Email</span>
+        <span class="value">${orderData.email}</span>
+      </div>
+      <div class="success-row">
+        <span class="label">WhatsApp</span>
+        <span class="value">${orderData.wa}</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Metode</span>
+        <span class="value">${orderData.payment}</span>
+      </div>
+    `;
+    document.getElementById('successOverlay').classList.add('active');
+  }
+
+  function closeSuccessModal() {
+    document.getElementById('successOverlay').classList.remove('active');
+    closeModal('topupModal');
+  }
+
+  function processOrder() {
+    const pid = document.getElementById('playerId');
+    const sid = document.getElementById('serverId');
+    const email = document.getElementById('emailInput');
+    const wa = document.getElementById('waNumber');
+    [pid, sid, email, wa].forEach(el => el.classList.remove('error-input'));
+    let isValid = true;
+    let firstError = null;
+    if (!pid.value.trim()) { pid.classList.add('error-input'); isValid = false; if (!firstError) firstError = pid; }
+    if (currentGame.needServer && !sid.value.trim()) { sid.classList.add('error-input'); isValid = false; if (!firstError) firstError = sid; }
+    if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { email.classList.add('error-input'); isValid = false; if (!firstError) firstError = email; }
+    if (!wa.value.trim() || wa.value.length < 10) { wa.classList.add('error-input'); isValid = false; if (!firstError) firstError = wa; }
+    if (!isValid) {
+      const modalEl = document.getElementById('topupModal');
+      modalEl.scrollTo({ top: 0, behavior: 'smooth' });
+      if (firstError) { setTimeout(() => firstError.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }
+      return;
+    }
+    if (!selectedDiamond) return alert('Pilih nominal terlebih dahulu!');
+    if (!selectedPayment) return alert('Pilih metode pembayaran!');
+    const orderId = generateOrderId();
+    const orderData = {
+      orderId, game: currentGame.name,
+      playerId: pid.value, serverId: sid.value || '-',
+      email: email.value, wa: wa.value,
+      item: selectedDiamond.a, price: selectedDiamond.p,
+      payment: selectedPayment, status: 'Menunggu Pembayaran',
+      time: new Date().toLocaleString('id-ID')
+    };
+    let orders = JSON.parse(localStorage.getItem('fahryOrders') || '[]');
+    orders.push(orderData);
+    localStorage.setItem('fahryOrders', JSON.stringify(orders));
+    showSuccessModal(orderData);
+  }
+
+  function checkOrder() {
+    const id = document.getElementById('orderIdCheck').value.trim();
+    const result = document.getElementById('checkResult');
+    if (!id) { result.innerHTML = '<p style="color:#f5576c;">Masukkan nomor pesanan!</p>'; return; }
+    const orders = JSON.parse(localStorage.getItem('fahryOrders') || '[]');
+    const o = orders.find(x => x.orderId === id);
+    if (!o) { result.innerHTML = '<p style="color:#f5576c;">❌ Pesanan tidak ditemukan!</p>'; return; }
+    result.innerHTML = `
+      <div class="faq-item">
+        <h4>✅ Pesanan Ditemukan</h4>
+        <p style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><b>No:</b> ${o.orderId} <button class="copy-btn" onclick="copyOrderId('${o.orderId}', this)" title="Salin">📋</button></p>
+        <p><b>Game:</b> ${o.game}</p>
+        <p><b>ID:</b> ${o.playerId} ${o.serverId!=='-'?'('+o.serverId+')':''}</p>
+        <p><b>Email:</b> ${o.email || '-'}</p>
+        <p><b>WhatsApp:</b> ${o.wa}</p>
+        <p><b>Item:</b> ${o.item}</p>
+        <p><b>Harga:</b> Rp ${o.price}</p>
+        <p><b>Bayar:</b> ${o.payment}</p>
+        <p><b>Status:</b> <span style="color:#4a00e0; font-weight:600;">${o.status}</span></p>
+        <p><b>Waktu:</b> ${o.time}</p>
+      </div>
+    `;
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.getElementById('menuOverlay').classList.toggle('active');
+  }
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function showHome() { window.scrollTo({top:0, behavior:'smooth'}); }
+
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', e => {
+      if (e.target === m) { m.classList.remove('active'); document.body.style.overflow = ''; }
+    });
+  });
+</script>
+</body>
+</html>
