@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAHRY STORE - Panel Admin</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f5f0ff;color:#333;min-height:100vh}
 .login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#4a00e0,#8e2de2,#00c9ff);padding:20px}
 .login-box{background:#fff;border-radius:24px;padding:40px 30px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center}
@@ -15,6 +15,7 @@ body{background:#f5f0ff;color:#333;min-height:100vh}
 .login-input{width:100%;padding:14px 16px;border:2px solid #e8e4ff;border-radius:12px;font-size:1em;margin-bottom:15px}
 .login-input:focus{outline:none;border-color:#8e2de2}
 .login-btn{width:100%;padding:14px;background:linear-gradient(135deg,#4a00e0,#8e2de2);border:none;border-radius:12px;color:#fff;font-weight:700;font-size:1em;cursor:pointer}
+.login-btn:active{transform:scale(.98)}
 .login-error{color:#ff0040;font-size:.85em;margin-top:10px;display:none}
 .admin-layout{display:none;min-height:100vh}
 .admin-layout.active{display:flex}
@@ -85,16 +86,15 @@ td{padding:12px 10px;border-bottom:1px solid #f0f0f0}
 </div>
 
 <div class="admin-layout" id="adminLayout">
-  <button class="mobile-menu-btn" id="menuBtn">☰</button>
+  <button class="mobile-menu-btn" id="menuBtn">&#9776;</button>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="sidebar-logo"><span>F</span><span>S</span></div>
       <div><h3 style="font-size:1em">FAHRY STORE</h3><small>Admin Panel</small></div>
     </div>
-    <div class="menu-item active" data-page="dashboard"><span class="icon">📊</span> Dashboard</div>
-    <div class="menu-item" data-page="harga"><span class="icon">💎</span> Harga & Diamond</div>
-    <div class="menu-item" data-page="pesanan"><span class="icon">📦</span> Proses Pesanan</div>
-    <div class="menu-item" data-page="pengaturan"><span class="icon">⚙️</span> Pengaturan</div>
+    <div class="menu-item active" data-page="dashboard"><span class="icon">&#128202;</span> Dashboard</div>
+    <div class="menu-item" data-page="pesanan"><span class="icon">&#128230;</span> Proses Pesanan</div>
+    <div class="menu-item" data-page="pengaturan"><span class="icon">&#9881;</span> Pengaturan</div>
   </aside>
 
   <main class="main-content">
@@ -109,7 +109,7 @@ td{padding:12px 10px;border-bottom:1px solid #f0f0f0}
         <div class="stat-card"><div class="label">Pendapatan</div><div class="value" id="statRevenue" style="color:#4a00e0;font-size:1.2em">Rp 0</div><div class="sub">Pesanan selesai</div></div>
       </div>
       <div class="card">
-        <h3>📈 Grafik Pembelian</h3>
+        <h3>&#128200; Grafik Pembelian</h3>
         <div class="filter-bar">
           <button class="filter-btn active" data-f="1d">1 Hari</button>
           <button class="filter-btn" data-f="7d">7 Hari</button>
@@ -118,19 +118,11 @@ td{padding:12px 10px;border-bottom:1px solid #f0f0f0}
         </div>
         <div class="bar-chart" id="salesChart"></div>
       </div>
-      <div class="card"><h3>🎮 Pesanan per Game</h3><div id="gameChart"></div></div>
-    </div>
-
-    <div id="page-harga" class="page" style="display:none">
-      <div class="page-header"><h2>💎 Harga & Diamond</h2><div class="subtitle">Kelola harga nominal per game</div></div>
-      <div class="card"><h3>Pilih Game</h3><select id="gameSelect" class="edit-input" style="margin-bottom:15px"></select></div>
-      <div class="card"><h3>Daftar Harga - <span id="currentGameName">-</span></h3>
-        <div class="table-wrap"><table><thead><tr><th>Nominal</th><th>Harga (Rp)</th><th>Aksi</th></tr></thead><tbody id="priceTable"></tbody></table></div>
-      </div>
+      <div class="card"><h3>&#127918; Pesanan per Game</h3><div id="gameChart"></div></div>
     </div>
 
     <div id="page-pesanan" class="page" style="display:none">
-      <div class="page-header"><h2>📦 Proses Pesanan</h2><div class="subtitle">Kelola status pesanan pelanggan</div></div>
+      <div class="page-header"><h2>&#128230; Proses Pesanan</h2><div class="subtitle">Kelola status pesanan pelanggan</div></div>
       <div class="card"><h3>Filter Status</h3>
         <div class="filter-bar">
           <button class="filter-btn active" data-of="all">Semua</button>
@@ -146,19 +138,18 @@ td{padding:12px 10px;border-bottom:1px solid #f0f0f0}
     </div>
 
     <div id="page-pengaturan" class="page" style="display:none">
-      <div class="page-header"><h2>⚙️ Pengaturan</h2><div class="subtitle">Konfigurasi panel admin</div></div>
-      <div class="card"><h3>🔒 Ganti Password Admin</h3>
-        <p style="color:#777;font-size:.85em;margin-bottom:15px">Password saat ini: <b id="currentPassDisplay">••••••••</b></p>
+      <div class="page-header"><h2>&#9881; Pengaturan</h2><div class="subtitle">Konfigurasi panel admin</div></div>
+      <div class="card"><h3>&#128274; Ganti Password Admin</h3>
+        <p style="color:#777;font-size:.85em;margin-bottom:15px">Password saat ini: <b id="currentPassDisplay">&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;</b></p>
         <input type="password" class="edit-input" id="newPassInput" placeholder="Password baru" style="margin-bottom:10px">
         <input type="password" class="edit-input" id="confirmPassInput" placeholder="Konfirmasi password baru" style="margin-bottom:10px">
         <button class="save-btn" id="changePassBtn">Simpan Password</button>
       </div>
-      <div class="card"><h3>🗑️ Manajemen Data</h3>
+      <div class="card"><h3>&#128465; Manajemen Data</h3>
         <p style="color:#777;font-size:.85em;margin-bottom:15px">Hati-hati! Tindakan ini tidak bisa dibatalkan.</p>
         <button class="action-btn btn-hapus" id="clearOrdersBtn">Hapus Semua Pesanan</button>
-        <button class="action-btn btn-hapus" id="resetPricesBtn">Reset Harga</button>
       </div>
-      <div class="card"><h3>🚪 Logout</h3>
+      <div class="card"><h3>&#128682; Logout</h3>
         <p style="color:#777;font-size:.85em;margin-bottom:15px">Keluar dari panel admin.</p>
         <button class="action-btn btn-hapus" id="logoutBtn">Logout</button>
       </div>
@@ -168,57 +159,56 @@ td{padding:12px 10px;border-bottom:1px solid #f0f0f0}
 
 <script>
 (function(){
-  'use strict';
   var DEFAULT_PASSWORD = 'FAHRY190912RIFAI';
   var K_PASS = 'fs_admin_pass';
   var K_ORD = 'fahryOrders';
-  var K_PRICE = 'fs_custom_prices';
-
-  var gameList = [
-    {name:'Mobile Legends',cur:'Diamond'},
-    {name:'Free Fire',cur:'Diamond'},
-    {name:'PUBG Mobile',cur:'UC'},
-    {name:'Valorant',cur:'VP'},
-    {name:'Genshin Impact',cur:'Crystal'}
-  ];
-
-  var defaultPrices = {
-    'Mobile Legends':[['5 Diamond','2.500'],['12 Diamond','5.500'],['19 Diamond','8.500'],['28 Diamond','12.000'],['44 Diamond','18.000'],['59 Diamond','23.000'],['78 Diamond','29.000'],['86 Diamond','32.000'],['170 Diamond','62.000'],['240 Diamond','87.000'],['318 Diamond','115.000'],['429 Diamond','155.000'],['514 Diamond','185.000'],['600 Diamond','215.000'],['706 Diamond','250.000'],['878 Diamond','310.000'],['1050 Diamond','370.000'],['1220 Diamond','430.000'],['1412 Diamond','495.000'],['2010 Diamond','700.000']],
-    'Free Fire':[['5 Diamond','1.500'],['12 Diamond','3.500'],['25 Diamond','7.000'],['50 Diamond','13.500'],['70 Diamond','18.500'],['100 Diamond','26.000'],['140 Diamond','36.000'],['210 Diamond','53.000'],['280 Diamond','70.000'],['355 Diamond','88.000'],['425 Diamond','105.000'],['500 Diamond','123.000'],['600 Diamond','148.000'],['720 Diamond','177.000'],['1000 Diamond','245.000'],['1450 Diamond','355.000'],['2180 Diamond','535.000'],['2900 Diamond','710.000'],['3640 Diamond','892.000'],['4400 Diamond','1.078.000']],
-    'PUBG Mobile':[['25 UC','7.000'],['60 UC','15.500'],['100 UC','25.000'],['150 UC','37.000'],['300 UC','72.000'],['325 UC','78.000'],['600 UC','142.000'],['660 UC','156.000'],['1000 UC','235.000'],['1500 UC','350.000'],['1800 UC','420.000'],['2400 UC','560.000'],['3000 UC','700.000'],['3850 UC','895.000'],['5000 UC','1.165.000'],['6000 UC','1.395.000'],['7500 UC','1.745.000'],['8100 UC','1.885.000'],['10000 UC','2.325.000'],['12000 UC','2.790.000']],
-    'Valorant':[['50 VP','7.000'],['125 VP','15.500'],['200 VP','24.500'],['300 VP','36.500'],['420 VP','50.500'],['500 VP','60.000'],['600 VP','72.000'],['700 VP','84.000'],['1000 VP','120.000'],['1375 VP','165.000'],['1500 VP','180.000'],['1800 VP','216.000'],['2000 VP','240.000'],['2400 VP','288.000'],['3000 VP','360.000'],['3650 VP','438.000'],['4000 VP','480.000'],['5000 VP','600.000'],['6000 VP','720.000'],['7000 VP','840.000']],
-    'Genshin Impact':[['30 Crystal','8.500'],['60 Crystal','16.500'],['100 Crystal','27.000'],['150 Crystal','40.000'],['300 Crystal','79.000'],['500 Crystal','131.000'],['600 Crystal','158.000'],['800 Crystal','210.000'],['980 Crystal','258.000'],['1200 Crystal','315.000'],['1500 Crystal','393.000'],['1800 Crystal','472.000'],['1980 Crystal','519.000'],['2400 Crystal','630.000'],['3000 Crystal','787.000'],['3280 Crystal','860.000'],['4000 Crystal','1.050.000'],['5000 Crystal','1.312.000'],['6000 Crystal','1.575.000'],['6480 Crystal','1.700.000']]
-  };
-
   var currentFilter = '1d';
   var currentOrderFilter = 'all';
 
-  function getPassword(){ try{return localStorage.getItem(K_PASS)||DEFAULT_PASSWORD;}catch(e){return DEFAULT_PASSWORD;} }
-  function getOrders(){ try{return JSON.parse(localStorage.getItem(K_ORD)||'[]');}catch(e){return [];} }
-  function saveOrders(o){ try{localStorage.setItem(K_ORD,JSON.stringify(o));}catch(e){} }
-  function getCustomPrices(){ try{return JSON.parse(localStorage.getItem(K_PRICE)||'{}');}catch(e){return {};} }
-  function saveCustomPrices(p){ try{localStorage.setItem(K_PRICE,JSON.stringify(p));}catch(e){} }
-  function parseRupiah(s){ return parseInt(String(s).replace(/\./g,'').replace(/,/g,''))||0; }
-  function formatRupiah(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
-  function parseDate(str){ try{var p=str.split(' ')[0].split('/');return new Date(p[2],p[1]-1,p[0]);}catch(e){return new Date();} }
+  function getPassword(){
+    try{ return localStorage.getItem(K_PASS) || DEFAULT_PASSWORD; }
+    catch(e){ return DEFAULT_PASSWORD; }
+  }
+  function getOrders(){
+    try{ return JSON.parse(localStorage.getItem(K_ORD) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveOrders(o){
+    try{ localStorage.setItem(K_ORD, JSON.stringify(o)); }
+    catch(e){}
+  }
+  function parseRupiah(s){
+    return parseInt(String(s).replace(/\./g,'').replace(/,/g,'')) || 0;
+  }
+  function formatRupiah(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  }
+  function parseDate(str){
+    try{
+      var p = str.split(' ')[0].split('/');
+      return new Date(p[2], p[1]-1, p[0]);
+    }catch(e){ return new Date(); }
+  }
 
   function checkLogin(){
     var pass = document.getElementById('passwordInput').value;
     if(pass === getPassword()){
-      try{sessionStorage.setItem('fs_admin_logged','1');}catch(e){}
-      document.getElementById('loginPage').style.display='none';
+      try{ sessionStorage.setItem('fs_admin_logged','1'); }catch(e){}
+      document.getElementById('loginPage').style.display = 'none';
       document.getElementById('adminLayout').classList.add('active');
       initAdmin();
     } else {
       var e = document.getElementById('loginError');
-      e.style.display='block';
-      setTimeout(function(){e.style.display='none';},2000);
+      e.style.display = 'block';
+      setTimeout(function(){ e.style.display = 'none'; }, 2000);
     }
   }
 
-  function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
+  function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('open');
+  }
 
-  function showPage(page,el){
+  function showPage(page, el){
     var pages = document.querySelectorAll('.page');
     for(var i=0;i<pages.length;i++) pages[i].style.display='none';
     document.getElementById('page-'+page).style.display='block';
@@ -227,67 +217,247 @@ td{padding:12px 10px;border-bottom:1px solid #f0f0f0}
     if(el) el.classList.add('active');
     document.getElementById('sidebar').classList.remove('open');
     if(page==='dashboard') updateDashboard();
-    if(page==='harga') initHargaPage();
     if(page==='pesanan') renderOrders();
-    if(page==='pengaturan') document.getElementById('currentPassDisplay').textContent='•••••••• ('+getPassword().length+' karakter)';
-  }
-
-  function renderBarChart(id,data){
-    var c=document.getElementById(id); c.innerHTML='';
-    if(!data.length){ c.innerHTML='<div class="empty-chart">Belum ada data pesanan pada periode ini</div>'; return; }
-    var max=1;
-    for(var i=0;i<data.length;i++) if(data[i].value>max) max=data[i].value;
-    for(var i=0;i<data.length;i++){
-      var d=data[i];
-      var w=document.createElement('div'); w.className='bar-wrap';
-      var v=document.createElement('div'); v.className='bar-value'; v.textContent=d.value;
-      var b=document.createElement('div'); b.className='bar'; b.style.height=Math.max(Math.round(d.value/max*100),3)+'%';
-      var l=document.createElement('div'); l.className='bar-label'; l.textContent=d.label;
-      w.appendChild(v); w.appendChild(b); w.appendChild(l); c.appendChild(w);
+    if(page==='pengaturan'){
+      var pass = getPassword();
+      document.getElementById('currentPassDisplay').textContent = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (' + pass.length + ' karakter)';
     }
   }
 
-  function renderHBarChart(id,data){
-    var c=document.getElementById(id); c.innerHTML='';
-    if(!data.length){ c.innerHTML='<div class="empty-chart">Belum ada data pesanan pada periode ini</div>'; return; }
-    var max=1;
-    for(var i=0;i<data.length;i++) if(data[i].value>max) max=data[i].value;
+  function renderBarChart(id, data){
+    var c = document.getElementById(id);
+    c.innerHTML = '';
+    if(!data.length){
+      c.innerHTML = '<div class="empty-chart">Belum ada data pesanan pada periode ini</div>';
+      return;
+    }
+    var max = 1;
     for(var i=0;i<data.length;i++){
-      var d=data[i];
-      var r=document.createElement('div'); r.className='hbar-row';
-      var pct=Math.max(Math.round(d.value/max*100),4);
-      r.innerHTML='<div class="hbar-name">'+d.label+'</div><div class="hbar-track"><div class="hbar-fill" style="width:'+pct+'%"></div></div><div class="hbar-count">'+d.value+'</div>';
+      if(data[i].value > max) max = data[i].value;
+    }
+    for(var i=0;i<data.length;i++){
+      var d = data[i];
+      var w = document.createElement('div');
+      w.className = 'bar-wrap';
+      var v = document.createElement('div');
+      v.className = 'bar-value';
+      v.textContent = d.value;
+      var b = document.createElement('div');
+      b.className = 'bar';
+      b.style.height = Math.max(Math.round(d.value/max*100), 3) + '%';
+      var l = document.createElement('div');
+      l.className = 'bar-label';
+      l.textContent = d.label;
+      w.appendChild(v);
+      w.appendChild(b);
+      w.appendChild(l);
+      c.appendChild(w);
+    }
+  }
+
+  function renderHBarChart(id, data){
+    var c = document.getElementById(id);
+    c.innerHTML = '';
+    if(!data.length){
+      c.innerHTML = '<div class="empty-chart">Belum ada data pesanan pada periode ini</div>';
+      return;
+    }
+    var max = 1;
+    for(var i=0;i<data.length;i++){
+      if(data[i].value > max) max = data[i].value;
+    }
+    for(var i=0;i<data.length;i++){
+      var d = data[i];
+      var r = document.createElement('div');
+      r.className = 'hbar-row';
+      var pct = Math.max(Math.round(d.value/max*100), 4);
+      r.innerHTML = '<div class="hbar-name">' + d.label + '</div><div class="hbar-track"><div class="hbar-fill" style="width:' + pct + '%"></div></div><div class="hbar-count">' + d.value + '</div>';
       c.appendChild(r);
     }
   }
 
   function updateDashboard(){
-    var orders=getOrders();
-    var now=new Date();
-    var periods={'1d':1,'7d':7,'1m':30,'1y':365};
-    document.getElementById('statTotal').textContent=orders.length;
-    var pending=0,proses=0,selesai=0,gagal=0,rev=0;
+    var orders = getOrders();
+    var now = new Date();
+    var periods = {'1d':1, '7d':7, '1m':30, '1y':365};
+    document.getElementById('statTotal').textContent = orders.length;
+    var pending=0, proses=0, selesai=0, gagal=0, rev=0;
     for(var i=0;i<orders.length;i++){
-      var o=orders[i];
+      var o = orders[i];
       if(o.status==='Menunggu Pembayaran') pending++;
       else if(o.status==='Diproses') proses++;
-      else if(o.status==='Selesai'){selesai++; rev+=parseRupiah(o.price);}
+      else if(o.status==='Selesai'){ selesai++; rev += parseRupiah(o.price); }
       else if(o.status==='Gagal') gagal++;
     }
-    document.getElementById('statPending').textContent=pending;
-    document.getElementById('statProses').textContent=proses;
-    document.getElementById('statSelesai').textContent=selesai;
-    document.getElementById('statGagal').textContent=gagal;
-    document.getElementById('statRevenue').textContent='Rp '+formatRupiah(rev);
+    document.getElementById('statPending').textContent = pending;
+    document.getElementById('statProses').textContent = proses;
+    document.getElementById('statSelesai').textContent = selesai;
+    document.getElementById('statGagal').textContent = gagal;
+    document.getElementById('statRevenue').textContent = 'Rp ' + formatRupiah(rev);
 
-    var cutoff=new Date(now); cutoff.setDate(cutoff.getDate()-periods[currentFilter]);
-    var filtered=[];
+    var cutoff = new Date(now);
+    cutoff.setDate(cutoff.getDate() - periods[currentFilter]);
+    var filtered = [];
     for(var i=0;i<orders.length;i++){
-      if(parseDate(orders[i].time)>=cutoff) filtered.push(orders[i]);
+      if(parseDate(orders[i].time) >= cutoff) filtered.push(orders[i]);
     }
 
-    var dm={};
+    var dm = {};
     for(var i=0;i<filtered.length;i++){
-      var o=filtered[i];
-      var k=parseDate(o.time).toLocaleDateString('id-ID');
-  
+      var o = filtered[i];
+      var k = parseDate(o.time).toLocaleDateString('id-ID');
+      if(!dm[k]) dm[k] = {c:0, r:0};
+      dm[k].c++;
+      if(o.status==='Selesai') dm[k].r += parseRupiah(o.price);
+    }
+    var sd = Object.keys(dm).sort();
+    var barData = [];
+    for(var i=0;i<sd.length;i++){
+      barData.push({label: sd[i].split('/').slice(0,2).join('/'), value: dm[sd[i]].c});
+    }
+    renderBarChart('salesChart', barData);
+
+    var gm = {};
+    for(var i=0;i<filtered.length;i++){
+      var g = filtered[i].game;
+      gm[g] = (gm[g]||0) + 1;
+    }
+    var gd = [];
+    var keys = Object.keys(gm);
+    for(var i=0;i<keys.length;i++) gd.push({label: keys[i], value: gm[keys[i]]});
+    gd.sort(function(a,b){ return b.value - a.value; });
+    renderHBarChart('gameChart', gd);
+  }
+
+  function renderOrders(){
+    var orders = getOrders();
+    if(currentOrderFilter !== 'all'){
+      var map = {'pending':'Menunggu Pembayaran','proses':'Diproses','selesai':'Selesai','gagal':'Gagal'};
+      var filtered = [];
+      for(var i=0;i<orders.length;i++){
+        if(orders[i].status === map[currentOrderFilter]) filtered.push(orders[i]);
+      }
+      orders = filtered;
+    }
+    orders.sort(function(a,b){ return b.orderId.localeCompare(a.orderId); });
+    var tb = document.getElementById('orderTable');
+    tb.innerHTML = '';
+    if(!orders.length){
+      tb.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:#999">Tidak ada pesanan</td></tr>';
+      return;
+    }
+    for(var i=0;i<orders.length;i++){
+      var o = orders[i];
+      var cls = {'Menunggu Pembayaran':'badge-pending','Diproses':'badge-proses','Selesai':'badge-selesai','Gagal':'badge-gagal'}[o.status] || 'badge-pending';
+      var sid = (o.serverId && o.serverId !== '-') ? ' (' + o.serverId + ')' : '';
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td style="font-family:monospace;font-size:.8em">' + o.orderId + '</td><td>' + o.game + '</td><td>' + o.playerId + sid + '</td><td>' + o.item + '</td><td>Rp ' + o.price + '</td><td style="font-size:.8em">' + o.wa + '</td><td><span class="badge ' + cls + '">' + o.status + '</span></td><td><button class="action-btn btn-proses" data-id="' + o.orderId + '" data-act="Diproses">Proses</button><button class="action-btn btn-selesai" data-id="' + o.orderId + '" data-act="Selesai">Selesai</button><button class="action-btn btn-gagal" data-id="' + o.orderId + '" data-act="Gagal">Gagal</button></td>';
+      tb.appendChild(tr);
+    }
+  }
+
+  function updateStatus(id, st){
+    var orders = getOrders();
+    for(var i=0;i<orders.length;i++){
+      if(orders[i].orderId === id){
+        orders[i].status = st;
+        saveOrders(orders);
+        renderOrders();
+        alert('Status ' + id + ' diubah menjadi: ' + st);
+        return;
+      }
+    }
+  }
+
+  function clearOrders(){
+    if(confirm('Hapus SEMUA pesanan?')){
+      if(confirm('Konfirmasi lagi: hapus semua?')){
+        try{ localStorage.removeItem(K_ORD); }catch(e){}
+        alert('Semua pesanan dihapus!');
+        updateDashboard();
+        renderOrders();
+      }
+    }
+  }
+
+  function changePassword(){
+    var n = document.getElementById('newPassInput').value;
+    var c = document.getElementById('confirmPassInput').value;
+    if(n.length < 6){ alert('Password minimal 6 karakter!'); return; }
+    if(n !== c){ alert('Password tidak cocok!'); return; }
+    try{ localStorage.setItem(K_PASS, n); }catch(e){}
+    alert('Password diganti!');
+    document.getElementById('newPassInput').value = '';
+    document.getElementById('confirmPassInput').value = '';
+    document.getElementById('currentPassDisplay').textContent = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (' + n.length + ' karakter)';
+  }
+
+  function logout(){
+    if(confirm('Yakin logout?')){
+      try{ sessionStorage.removeItem('fs_admin_logged'); }catch(e){}
+      location.reload();
+    }
+  }
+
+  function initAdmin(){ updateDashboard(); }
+
+  // Event listeners
+  document.getElementById('loginBtn').addEventListener('click', checkLogin);
+  document.getElementById('passwordInput').addEventListener('keypress', function(e){ if(e.key==='Enter') checkLogin(); });
+  document.getElementById('menuBtn').addEventListener('click', toggleSidebar);
+  document.getElementById('changePassBtn').addEventListener('click', changePassword);
+  document.getElementById('clearOrdersBtn').addEventListener('click', clearOrders);
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+
+  var menuItems = document.querySelectorAll('.menu-item');
+  for(var i=0;i<menuItems.length;i++){
+    (function(m){
+      m.addEventListener('click', function(){
+        showPage(m.getAttribute('data-page'), m);
+      });
+    })(menuItems[i]);
+  }
+
+  var dashFilters = document.querySelectorAll('#page-dashboard .filter-btn');
+  for(var i=0;i<dashFilters.length;i++){
+    (function(b){
+      b.addEventListener('click', function(){
+        currentFilter = b.getAttribute('data-f');
+        for(var j=0;j<dashFilters.length;j++) dashFilters[j].classList.remove('active');
+        b.classList.add('active');
+        updateDashboard();
+      });
+    })(dashFilters[i]);
+  }
+
+  var orderFilters = document.querySelectorAll('#page-pesanan .filter-btn');
+  for(var i=0;i<orderFilters.length;i++){
+    (function(b){
+      b.addEventListener('click', function(){
+        currentOrderFilter = b.getAttribute('data-of');
+        for(var j=0;j<orderFilters.length;j++) orderFilters[j].classList.remove('active');
+        b.classList.add('active');
+        renderOrders();
+      });
+    })(orderFilters[i]);
+  }
+
+  document.getElementById('orderTable').addEventListener('click', function(e){
+    if(e.target.classList.contains('action-btn')){
+      updateStatus(e.target.getAttribute('data-id'), e.target.getAttribute('data-act'));
+    }
+  });
+
+  // Auto-login check
+  try{
+    if(sessionStorage.getItem('fs_admin_logged') === '1'){
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('adminLayout').classList.add('active');
+      initAdmin();
+    }
+  }catch(e){}
+
+})();
+</script>
+</body>
+</html>
