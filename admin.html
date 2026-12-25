@@ -1,1 +1,204 @@
-Thank you for using TrebEdit.
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAHRY STORE - Panel Admin</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; -webkit-tap-highlight-color:transparent; }
+  body { background:#f5f0ff; color:#333; min-height:100vh; }
+  .login-page { min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#4a00e0,#8e2de2,#00c9ff); padding:20px; }
+  .login-box { background:#fff; border-radius:24px; padding:40px 30px; max-width:400px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,.3); text-align:center; }
+  .login-logo { width:70px; height:70px; margin:0 auto 15px; background:linear-gradient(135deg,#4a00e0,#8e2de2); border-radius:18px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.8em; color:#fff; }
+  .login-box h1 { color:#4a00e0; font-size:1.5em; margin-bottom:5px; }
+  .login-box p { color:#777; font-size:.9em; margin-bottom:25px; }
+  .login-input { width:100%; padding:14px 16px; border:2px solid #e8e4ff; border-radius:12px; font-size:1em; margin-bottom:15px; }
+  .login-input:focus { outline:none; border-color:#8e2de2; }
+  .login-btn { width:100%; padding:14px; background:linear-gradient(135deg,#4a00e0,#8e2de2); border:none; border-radius:12px; color:#fff; font-weight:700; font-size:1em; cursor:pointer; }
+  .login-btn:active { transform:scale(.98); }
+  .login-error { color:#ff0040; font-size:.85em; margin-top:10px; display:none; }
+  .admin-layout { display:none; min-height:100vh; }
+  .admin-layout.active { display:flex; }
+  .sidebar { width:240px; background:linear-gradient(180deg,#1a1a2e,#16213e); color:#fff; padding:20px 0; position:fixed; height:100vh; overflow-y:auto; z-index:50; transition:transform .3s; }
+  .sidebar-header { padding:0 20px 20px; border-bottom:1px solid rgba(255,255,255,.1); display:flex; align-items:center; gap:10px; margin-bottom:15px; }
+  .sidebar-logo { width:40px; height:40px; background:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.2em; }
+  .sidebar-logo span:first-child { color:#4a00e0; } .sidebar-logo span:last-child { color:#00c9ff; }
+  .sidebar-header small { color:#aaa; font-size:.7em; }
+  .menu-item { display:flex; align-items:center; gap:12px; padding:14px 20px; color:#bbb; cursor:pointer; transition:.3s; font-size:.9em; border-left:3px solid transparent; }
+  .menu-item:hover { background:rgba(255,255,255,.05); color:#fff; }
+  .menu-item.active { background:rgba(142,45,226,.2); color:#fff; border-left-color:#8e2de2; }
+  .menu-item .icon { font-size:1.2em; width:24px; text-align:center; }
+  .main-content { flex:1; margin-left:240px; padding:25px; min-height:100vh; }
+  .page-header { margin-bottom:25px; }
+  .page-header h2 { color:#333; font-size:1.5em; }
+  .page-header .subtitle { color:#777; font-size:.85em; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:15px; margin-bottom:25px; }
+  .stat-card { background:#fff; padding:20px; border-radius:16px; box-shadow:0 3px 15px rgba(142,45,226,.08); border-left:4px solid #8e2de2; }
+  .stat-card .label { color:#777; font-size:.8em; margin-bottom:5px; }
+  .stat-card .value { color:#4a00e0; font-size:1.6em; font-weight:700; }
+  .stat-card .sub { color:#999; font-size:.75em; margin-top:3px; }
+  .card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 3px 15px rgba(142,45,226,.08); margin-bottom:20px; }
+  .card h3 { color:#4a00e0; margin-bottom:15px; font-size:1.1em; }
+  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:15px; }
+  .filter-btn { padding:8px 16px; background:#f5f0ff; color:#4a00e0; border:none; border-radius:20px; cursor:pointer; font-size:.85em; font-weight:600; transition:.3s; }
+  .filter-btn.active { background:linear-gradient(135deg,#4a00e0,#8e2de2); color:#fff; }
+  .bar-chart { display:flex; align-items:flex-end; gap:6px; height:240px; padding:10px 5px 0; overflow-x:auto; }
+  .bar-wrap { flex:1; min-width:34px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar-value { font-size:.7em; color:#4a00e0; font-weight:700; margin-bottom:4px; }
+  .bar { width:70%; max-width:40px; background:linear-gradient(180deg,#8e2de2,#4a00e0); border-radius:6px 6px 0 0; transition:height .4s; min-height:3px; }
+  .bar-label { font-size:.6em; color:#777; margin-top:6px; text-align:center; line-height:1.2; }
+  .empty-chart { width:100%; text-align:center; color:#999; padding:60px 10px; font-size:.9em; }
+  .hbar-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .hbar-name { width:110px; font-size:.8em; color:#555; flex-shrink:0; }
+  .hbar-track { flex:1; background:#f0f0f0; border-radius:10px; height:22px; overflow:hidden; }
+  .hbar-fill { height:100%; background:linear-gradient(90deg,#4a00e0,#00c9ff); border-radius:10px; transition:width .4s; }
+  .hbar-count { width:34px; text-align:right; font-weight:700; color:#4a00e0; font-size:.85em; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.85em; }
+  th { background:#f5f0ff; color:#4a00e0; padding:12px 10px; text-align:left; font-weight:600; font-size:.8em; text-transform:uppercase; }
+  td { padding:12px 10px; border-bottom:1px solid #f0f0f0; }
+  tr:hover td { background:#faf8ff; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:20px; font-size:.75em; font-weight:600; white-space:nowrap; }
+  .badge-pending { background:#fff3cd; color:#856404; }
+  .badge-proses { background:#d1ecf1; color:#0c5460; }
+  .badge-selesai { background:#d4edda; color:#155724; }
+  .badge-gagal { background:#f8d7da; color:#721c24; }
+  .action-btn { padding:6px 10px; border:none; border-radius:8px; font-size:.75em; font-weight:600; cursor:pointer; margin:2px; }
+  .btn-proses { background:#0c5460; color:#fff; } .btn-selesai { background:#155724; color:#fff; }
+  .btn-gagal { background:#721c24; color:#fff; } .btn-hapus { background:#dc3545; color:#fff; }
+  .edit-input { width:100%; padding:8px 10px; border:2px solid #e8e4ff; border-radius:8px; font-size:.9em; }
+  .edit-input:focus { outline:none; border-color:#8e2de2; }
+  .save-btn { padding:8px 16px; background:linear-gradient(135deg,#4a00e0,#8e2de2); color:#fff; border:none; border-radius:8px; font-weight:600; font-size:.85em; cursor:pointer; }
+  .mobile-menu-btn { display:none; position:fixed; top:15px; left:15px; width:45px; height:45px; background:#4a00e0; color:#fff; border:none; border-radius:12px; font-size:1.5em; cursor:pointer; z-index:60; }
+  @media (max-width:768px) {
+    .sidebar { transform:translateX(-100%); } .sidebar.open { transform:translateX(0); }
+    .main-content { margin-left:0; padding:20px 15px; padding-top:75px; }
+    .mobile-menu-btn { display:flex; align-items:center; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+  <div class="login-box">
+    <div class="login-logo"><span>F</span><span>S</span></div>
+    <h1>Panel Admin</h1>
+    <p>FAHRY STORE Management</p>
+    <input type="password" class="login-input" id="passwordInput" placeholder="Masukkan password admin">
+    <button class="login-btn" onclick="checkLogin()">Masuk</button>
+    <div class="login-error" id="loginError">Password salah!</div>
+    <p style="margin-top:20px; font-size:.75em; color:#aaa;"><a href="index.html" style="color:#8e2de2; text-decoration:none;">Kembali ke website</a></p>
+  </div>
+</div>
+
+<div class="admin-layout" id="adminLayout">
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><span>F</span><span>S</span></div>
+      <div><h3 style="font-size:1em;">FAHRY STORE</h3><small>Admin Panel</small></div>
+    </div>
+    <div class="menu-item active" data-page="dashboard"><span class="icon">📊</span> Dashboard</div>
+    <div class="menu-item" data-page="harga"><span class="icon">💎</span> Harga & Diamond</div>
+    <div class="menu-item" data-page="pesanan"><span class="icon">📦</span> Proses Pesanan</div>
+    <div class="menu-item" data-page="pengaturan"><span class="icon">⚙️</span> Pengaturan</div>
+  </aside>
+
+  <main class="main-content">
+    <div id="page-dashboard" class="page">
+      <div class="page-header"><h2>Dashboard</h2><div class="subtitle">Ringkasan penjualan & statistik</div></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Total Pesanan</div><div class="value" id="statTotal">0</div><div class="sub">Semua waktu</div></div>
+        <div class="stat-card"><div class="label">Pending</div><div class="value" id="statPending" style="color:#856404;">0</div><div class="sub">Menunggu</div></div>
+        <div class="stat-card"><div class="label">Diproses</div><div class="value" id="statProses" style="color:#0c5460;">0</div><div class="sub">Diproses</div></div>
+        <div class="stat-card"><div class="label">Selesai</div><div class="value" id="statSelesai" style="color:#155724;">0</div><div class="sub">Berhasil</div></div>
+        <div class="stat-card"><div class="label">Gagal</div><div class="value" id="statGagal" style="color:#721c24;">0</div><div class="sub">Dibatalkan</div></div>
+        <div class="stat-card"><div class="label">Pendapatan</div><div class="value" id="statRevenue" style="color:#4a00e0;font-size:1.2em;">Rp 0</div><div class="sub">Pesanan selesai</div></div>
+      </div>
+      <div class="card">
+        <h3>📈 Grafik Pembelian</h3>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-f="1d">1 Hari</button>
+          <button class="filter-btn" data-f="7d">7 Hari</button>
+          <button class="filter-btn" data-f="1m">1 Bulan</button>
+          <button class="filter-btn" data-f="1y">1 Tahun</button>
+        </div>
+        <div class="bar-chart" id="salesChart"></div>
+      </div>
+      <div class="card">
+        <h3>🎮 Pesanan per Game</h3>
+        <div id="gameChart"></div>
+      </div>
+    </div>
+
+    <div id="page-harga" class="page" style="display:none;">
+      <div class="page-header"><h2>💎 Harga & Diamond</h2><div class="subtitle">Kelola harga nominal per game</div></div>
+      <div class="card"><h3>Pilih Game</h3><select id="gameSelect" class="edit-input" style="margin-bottom:15px;"></select></div>
+      <div class="card"><h3>Daftar Harga - <span id="currentGameName">-</span></h3>
+        <div class="table-wrap"><table><thead><tr><th>Nominal</th><th>Harga (Rp)</th><th>Aksi</th></tr></thead><tbody id="priceTable"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="page-pesanan" class="page" style="display:none;">
+      <div class="page-header"><h2>📦 Proses Pesanan</h2><div class="subtitle">Kelola status pesanan pelanggan</div></div>
+      <div class="card"><h3>Filter Status</h3>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-of="all">Semua</button>
+          <button class="filter-btn" data-of="pending">Pending</button>
+          <button class="filter-btn" data-of="proses">Diproses</button>
+          <button class="filter-btn" data-of="selesai">Selesai</button>
+          <button class="filter-btn" data-of="gagal">Gagal</button>
+        </div>
+      </div>
+      <div class="card"><h3>Daftar Pesanan</h3>
+        <div class="table-wrap"><table><thead><tr><th>No. Pesanan</th><th>Game</th><th>ID</th><th>Item</th><th>Harga</th><th>WA</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="orderTable"></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="page-pengaturan" class="page" style="display:none;">
+      <div class="page-header"><h2>⚙️ Pengaturan</h2><div class="subtitle">Konfigurasi panel admin</div></div>
+      <div class="card"><h3>🔒 Ganti Password Admin</h3>
+        <p style="color:#777; font-size:.85em; margin-bottom:15px;">Password saat ini: <b id="currentPassDisplay">••••••••</b></p>
+        <input type="password" class="edit-input" id="newPassInput" placeholder="Password baru" style="margin-bottom:10px;">
+        <input type="password" class="edit-input" id="confirmPassInput" placeholder="Konfirmasi password baru" style="margin-bottom:10px;">
+        <button class="save-btn" onclick="changePassword()">Simpan Password</button>
+      </div>
+      <div class="card"><h3>🗑️ Manajemen Data</h3>
+        <p style="color:#777; font-size:.85em; margin-bottom:15px;">Hati-hati! Tindakan ini tidak bisa dibatalkan.</p>
+        <button class="action-btn btn-hapus" onclick="clearOrders()">Hapus Semua Pesanan</button>
+        <button class="action-btn btn-hapus" onclick="resetPrices()">Reset Harga</button>
+      </div>
+      <div class="card"><h3>🚪 Logout</h3>
+        <p style="color:#777; font-size:.85em; margin-bottom:15px;">Keluar dari panel admin.</p>
+        <button class="action-btn btn-hapus" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+var DEFAULT_PASSWORD = 'FAHRY190912RIFAI';
+var K_PASS='fs_admin_pass', K_ORD='fahryOrders', K_PRICE='fs_custom_prices';
+
+var gameList = [
+  {name:"Mobile Legends",cur:"Diamond"},{name:"Free Fire",cur:"Diamond"},{name:"PUBG Mobile",cur:"UC"},
+  {name:"Valorant",cur:"VP"},{name:"Genshin Impact",cur:"Crystal"},{name:"Honkai Star Rail",cur:"Shard"},
+  {name:"Call of Duty Mobile",cur:"CP"},{name:"Arena of Valor",cur:"Voucher"},{name:"Wild Rift",cur:"Wild Core"},
+  {name:"Ragnarok M",cur:"Coin"},{name:"Clash of Clans",cur:"Gems"},{name:"Clash Royale",cur:"Gems"},
+  {name:"Roblox",cur:"Robux"},{name:"Minecraft",cur:"Minecoin"},{name:"Fortnite",cur:"V-Bucks"},
+  {name:"Stumble Guys",cur:"Gems"},{name:"Higgs Domino",cur:"Chip"},{name:"Point Blank",cur:"Cash"},
+  {name:"Super Sus",cur:"Star"},{name:"Delta Force",cur:"Credits"},{name:"Wuthering Waves",cur:"Lunite"}
+];
+
+var defaultPrices = {
+  "Mobile Legends":[["5 Diamond","2.500"],["12","5.500"],["19","8.500"],["28","12.000"],["44","18.000"],["59","23.000"],["78","29.000"],["86","32.000"],["170","62.000"],["240","87.000"],["318","115.000"],["429","155.000"],["514","185.000"],["600","215.000"],["706","250.000"],["878","310.000"],["1050","370.000"],["1220","430.000"],["1412","495.000"],["2010","700.000"],["2901","1.010.000"],["3688","1.285.000"],["4384","1.525.000"],["5532","1.925.000"],["7706","2.680.000"],["9288","3.230.000"],["11000","3.830.000"],["14000","4.870.000"],["18000","6.260.000"],["22000","7.650.000"]],
+  "Free Fire":[["5","1.500"],["12","3.500"],["25","7.000"],["50","13.500"],["70","18.500"],["100","26.000"],["140","36.000"],["210","53.000"],["280","70.000"],["355","88.000"],["425","105.000"],["500","123.000"],["600","148.000"],["720","177.000"],["1000","245.000"],["1450","355.000"],["2180","535.000"],["2900","710.000"],["3640","892.000"],["4400","1.078.000"],["5000","1.225.000"],["6000","1.470.000"],["7290","1.786.000"],["9000","2.205.000"],["11000","2.695.000"],["14000","3.430.000"],["18000","4.410.000"],["22000","5.390.000"],["28000","6.860.000"],["35000","8.575.000"]],
+  "PUBG Mobile":[["25 UC","7.000"],["60","15.500"],["100","25.000"],["150","37.000"],["300","72.000"],["325","78.000"],["600","142.000"],["660","156.000"],["1000","235.000"],["1500","350.000"],["1800","420.000"],["2400","560.000"],["3000","700.000"],["3850","895.000"],["5000","1.165.000"],["6000","1.395.000"],["7500","1.745.000"],["8100","1.885.000"],["10000","2.325.000"],["12000","2.790.000"],["15000","3.485.000"],["18000","4.180.000"],["20000","4.645.000"],["24000","5.575.000"],["30000","6.965.000"],["36000","8.355.000"],["40000","9.285.000"],["50000","11.605.000"],["60000","13.925.000"],["80000","18.565.000"]],
+  "Valorant":[["50 VP","7.000"],["125","15.500"],["200","24.500"],["300","36.500"],["420","50.500"],["500","60.000"],["600","72.000"],["700","84.000"],["1000","120.000"],["1375","165.000"],["1500","180.000"],["1800","216.000"],["2000","240.000"],["2400","288.000"],["3000","360.000"],["3650","438.000"],["4000","480.000"],["5000","600.000"],["6000","720.000"],["7000","840.000"],["8150","978.000"],["10000","1.200.000"],["12000","1.440.000"],["15000","1.800.000"],["18000","2.160.000"],["20000","2.400.000"],["25000","3.000.000"],["30000","3.600.000"],["40000","4.800.000"],["50000","6.000.000"]],
+  "Genshin Impact":[["30 Crystal","8.500"],["60","16.500"],["100","27.000"],["150","40.000"],["300","79.000"],["500","131.000"],["600","158.000"],["800","210.000"],["980","258.000"],["1200","315.000"],["1500","393.000"],["1800","472.000"],["1980","519.000"],["2400","630.000"],["3000","787.000"],["3280","860.000"],["4000","1.050.000"],["5000","1.312.000"],["6000","1.575.000"],["6480","1.700.000"],["8000","2.100.000"],["9800","2.572.000"],["10000","2.625.000"],["12000","3.150.000"],["15000","3.937.000"],["18000","4.725.000"],["20000","5.250.000"],["25000","6.562.000"],["30000","7.875.000"],["40000","10.500.000"]],
+  "Honkai Star Rail":[["30 Shard","8.500"],["60","16.500"],["100","27.000"],["150","40.000"],["300","79.000"],["500","131.000"],["600","158.000"],["800","210.000"],["980","258.000"],["1200","315.000"],["1500","393.000"],["1800","472.000"],["1980","519.000"],["2400","630.000"],["3000","787.000"],["3280","860.000"],["4000","1.050.000"],["5000","1.312.000"],["6000","1.575.000"],["6480","1.700.000"],["8000","2.100.000"],["9800","2.572.000"],["10000","2.625.000"],["12000","3.150.000"],["15000","3.937.000"],["18000","4.725.000"],["20000","5.250.000"],["25000","6.562.000"],["30000","7.875.000"],["40000","10.500.000"]],
+  "Call of Duty Mobile":[["30 CP","8.000"],["80","19.500"],["120","29.000"],["200","48.000"],["300","72.000"],["420","100.000"],["500","119.000"],["600","143.000"],["800","190.000"],["880","209.000"],["1000","237.000"],["1200","285.000"],["1500","356.000"],["1800","427.000"],["2000","475.000"],["2400","570.000"],["3000","712.000"],["3600","855.000"],["4000","950.000"],["5000","1.187.000"],["6000","1.425.000"],["7000","1.662.000"],["8000","1.900.000"],["10000","2.375.000"],["12000","2.850.000"],["15000","3.562.000"],["18000","4.275.000"],["20000","4.750.000"],["25000","5.937.000"],["30000","7.125.000"]],
+  "Arena of Valor":[["10 Voucher","3.000"],["20","5.500"],["30","8.000"],["40","10.500"],["60","15.500"],["80","20.500"],["100","25.500"],["150","38.000"],["200","50.500"],["250","63.000"],["300","75.500"],["400","100.500"],["500","125.500"],["600","150.500"],["700","175.500"],["800","200.500"],["1000","250.500"],["1200","300.500"],["1500","375.500"],["1800","450.500"],["2000","500.500"],["2500","625.500"],["3000","750.500"],["4000","1.000.500"],["5000","1.250.500"],["6000","1.500.500"],["8000","2.000.500"],["10000","2.500.500"],["15000","3.750.500"],["20000","5.000.500"]],
+  "Wild Rift":[["25 Wild Core","7.500"],["50","14.500"],["75","21.000"],["100","27.500"],["150","40.500"],["190","51.000"],["250","67.000"],["300","80.000"],["370","98.500"],["500","132.500"],["600","159.000"],["750","198.500"],["900","238.000"],["1000","264.500"],["1200","317.000"],["1500","396.000"],["1800","475.000"],["1900","501.500"],["2400","633.500"],["3000","792.000"],["3600","950.000"],["4000","1.057.500"],["5000","1.321.500"],["6000","1.585.500"],["7500","1.981.500"],["9000","2.377.500"],["10000","2.642.500"],["12000","3.170.500"],["15000","3.962.500"],["20000","5.283.500"]],
+  "Ragnarok M":[["20 Coin","6.000"],["40","11.500"],["60","17.000"],["100","28.000"],["150","41.500"],["200","55.000"],["300","82.000"],["400","109.000"],["500","136.000"],["600","163.000"],["800","217.000"],["1000","271.000"],["1200","325.000"],["1500","406.000"],["1800","487.000"],["2000","542.000"],["2500","677.000"],["3000","812.000"],["4000","1.082.000"],["5000","1.352.000"],["6000","1.622.000"],["8000","2.163.000"],["10000","2.703.000"],["12000","3.244.000"],["15000","4.055.000"],["18000","4.866.000"],["20000","5.406.000"],["25000","6.758.000"],["30000","8.109.000"],["40000","10.812.000"]],
+  
